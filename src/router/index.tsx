@@ -2,41 +2,44 @@
  * Router configuration for VYON FIT CLUB
  */
 
+import { lazy, Suspense } from 'react'
 import { createBrowserRouter, RouterProvider, Outlet, Navigate } from 'react-router-dom'
 import { ScrollToTop } from '../components/ScrollToTop'
+import { RouteLoadingFallback } from '../components/RouteLoadingFallback'
 import { RouteSeo } from '../seo/RouteSeo'
 import Landing from '../pages/Landing'
-import Registration from '../pages/Registration'
-import Payment from '../pages/Payment'
-import Login from '../pages/Login'
-import Admin from '../pages/Admin'
-import AdminEnquiries from '../pages/Admin/Enquiries'
-import AdminAttendance from '../pages/Admin/Attendance'
-import AdminMembers from '../pages/Admin/Members'
-import AdminMembershipPlans from '../pages/Admin/MembershipPlans'
-import MembershipPayment from '../pages/Admin/MembershipPayment'
-import AdminPayments from '../pages/Admin/Payments'
-import AdminReports from '../pages/Admin/Reports'
-import AdminSettings from '../pages/Admin/Settings'
-import AdminTrainers from '../pages/Admin/Trainers'
-import AdminProfile from '../pages/Admin/Profile'
-import AdminUsers from '../pages/Admin/Admins'
-import AdminMemberDetails from '../pages/Admin/MemberDetails'
-import AdminBodyAssessmentNew from '../pages/Admin/AdminBodyAssessmentNew'
-import AdminBodyAssessmentDetail from '../pages/Admin/AdminBodyAssessmentDetail'
-import AdminBodyProgress from '../pages/Admin/AdminBodyProgress'
-import AdminTrainerDetails from '../pages/Admin/TrainerDetails'
-import Trainer from '../pages/Trainer'
-import Member from '../pages/Member'
-import MemberBodyAssessments from '../pages/Member/BodyAssessments'
-import MemberBodyAssessmentDetail from '../pages/Member/BodyAssessmentDetail'
-import GymMembers from '../pages/Gym/Members'
-import GymMemberBodyAnalysis from '../pages/Gym/MemberBodyAnalysis'
-import GymNewAssessment from '../pages/Gym/NewAssessment'
-import GymProgress from '../pages/Gym/Progress'
-import GymAssessmentDetail from '../pages/Gym/AssessmentDetail'
 import { AuthService } from '../services/auth'
 import { USER_ROLES } from '../auth/roles'
+
+const Registration = lazy(() => import('../pages/Registration'))
+const Payment = lazy(() => import('../pages/Payment'))
+const Login = lazy(() => import('../pages/Login'))
+const Admin = lazy(() => import('../pages/Admin'))
+const AdminEnquiries = lazy(() => import('../pages/Admin/Enquiries'))
+const AdminAttendance = lazy(() => import('../pages/Admin/Attendance'))
+const AdminMembers = lazy(() => import('../pages/Admin/Members'))
+const AdminMembershipPlans = lazy(() => import('../pages/Admin/MembershipPlans'))
+const MembershipPayment = lazy(() => import('../pages/Admin/MembershipPayment'))
+const AdminPayments = lazy(() => import('../pages/Admin/Payments'))
+const AdminReports = lazy(() => import('../pages/Admin/Reports'))
+const AdminSettings = lazy(() => import('../pages/Admin/Settings'))
+const AdminTrainers = lazy(() => import('../pages/Admin/Trainers'))
+const AdminProfile = lazy(() => import('../pages/Admin/Profile'))
+const AdminUsers = lazy(() => import('../pages/Admin/Admins'))
+const AdminMemberDetails = lazy(() => import('../pages/Admin/MemberDetails'))
+const AdminBodyAssessmentNew = lazy(() => import('../pages/Admin/AdminBodyAssessmentNew'))
+const AdminBodyAssessmentDetail = lazy(() => import('../pages/Admin/AdminBodyAssessmentDetail'))
+const AdminBodyProgress = lazy(() => import('../pages/Admin/AdminBodyProgress'))
+const AdminTrainerDetails = lazy(() => import('../pages/Admin/TrainerDetails'))
+const Trainer = lazy(() => import('../pages/Trainer'))
+const Member = lazy(() => import('../pages/Member'))
+const MemberBodyAssessments = lazy(() => import('../pages/Member/BodyAssessments'))
+const MemberBodyAssessmentDetail = lazy(() => import('../pages/Member/BodyAssessmentDetail'))
+const GymMembers = lazy(() => import('../pages/Gym/Members'))
+const GymMemberBodyAnalysis = lazy(() => import('../pages/Gym/MemberBodyAnalysis'))
+const GymNewAssessment = lazy(() => import('../pages/Gym/NewAssessment'))
+const GymProgress = lazy(() => import('../pages/Gym/Progress'))
+const GymAssessmentDetail = lazy(() => import('../pages/Gym/AssessmentDetail'))
 
 const router = createBrowserRouter([
   {
@@ -126,7 +129,9 @@ function ScrollToTopLayout() {
     <>
       <ScrollToTop />
       <RouteSeo />
-      <Outlet />
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <Outlet />
+      </Suspense>
     </>
   )
 }
