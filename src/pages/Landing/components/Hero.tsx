@@ -40,7 +40,8 @@ export const Hero: React.FC = () => {
       {/* Premium Dark Overlay - allows logo to show through */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/60" />
 
-      <div className="absolute inset-x-0 top-[45%] sm:top-[52%] bottom-6 sm:bottom-10 mx-auto flex max-w-5xl flex-col items-center justify-center px-4 sm:px-6">
+      {/* Lower than image center so headline/CTAs sit below the baked-in wall tagline */}
+      <div className="absolute inset-x-0 top-[52%] sm:top-[58%] lg:top-[60%] bottom-6 sm:bottom-10 mx-auto flex max-w-5xl flex-col items-center justify-center px-4 sm:px-6">
         <h1 className="sr-only">
           Vyon Fit Club — Premium gym and fitness club in Gurugram, Sushant Lok
         </h1>
