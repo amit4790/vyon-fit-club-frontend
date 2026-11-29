@@ -1,20 +1,32 @@
+import {
+  BUSINESS_CITY,
+  BUSINESS_COUNTRY,
+  BUSINESS_EMAIL,
+  BUSINESS_NAME,
+  BUSINESS_PHONE_SCHEMA,
+  BUSINESS_POSTAL_CODE,
+  BUSINESS_REGION,
+  BUSINESS_STREET_ADDRESS,
+  OPENING_HOURS_JSON_LD,
+} from '../data/businessInfo'
 import { SITE_URL } from './site'
 
 const GYM_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'ExerciseGym',
-  name: 'Vyon Fit Club',
+  name: BUSINESS_NAME,
   url: `${SITE_URL}/`,
   address: {
     '@type': 'PostalAddress',
-    streetAddress:
-      'Sri Ram Complex, 2nd Floor, Sushant Lok Phase 1, Sector 43',
-    addressLocality: 'Gurugram',
-    postalCode: '122002',
-    addressCountry: 'IN',
+    streetAddress: BUSINESS_STREET_ADDRESS,
+    addressLocality: BUSINESS_CITY,
+    addressRegion: BUSINESS_REGION,
+    postalCode: BUSINESS_POSTAL_CODE,
+    addressCountry: BUSINESS_COUNTRY,
   },
-  telephone: '+91-9625-2266-53',
-  email: 'vyonfitclub@gmail.com',
+  telephone: BUSINESS_PHONE_SCHEMA,
+  email: BUSINESS_EMAIL,
+  openingHoursSpecification: OPENING_HOURS_JSON_LD,
 }
 
 export function GymJsonLd() {

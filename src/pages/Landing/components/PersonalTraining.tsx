@@ -33,9 +33,9 @@ export const PersonalTraining: React.FC = () => {
               PERSONAL TRAINING
             </h2>
             <p className="body text-neutral-400 mb-6 leading-relaxed max-w-xl">
-              Transform your fitness with dedicated one-to-one coaching. Our certified
-              trainers work with you to create personalized programs that deliver
-              real results while keeping you motivated throughout your journey.
+              Transform your fitness with dedicated one-to-one coaching. Our team can
+              help you work towards your fitness goals with personalised training
+              guidance.
             </p>
 
             {/* Benefits List */}

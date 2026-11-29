@@ -28,9 +28,9 @@ export const WhyChoose: React.FC = () => {
   const features = [
     {
       icon: <Award size={20} />,
-      title: 'Certified Coaches',
+      title: 'Guidance for Your Fitness Journey',
       description:
-        'Train under experienced professionals who build plans around your goals, body type, and progress pace.',
+        'Get support that fits your goals, body type, and progress pace.',
     },
     {
       icon: <Dumbbell size={20} />,

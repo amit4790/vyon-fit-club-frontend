@@ -8,7 +8,6 @@ import { EnquiryModalProvider } from '../../contexts/EnquiryModalContext'
 import { scrollToSection } from '../../utils/scrollToSection'
 import { LandingNavbar } from './components/Navbar'
 import { Hero } from './components/Hero'
-import { Stats } from './components/Stats'
 import { About } from './components/About'
 import { WhyChoose } from './components/WhyChoose'
 import { MembershipPlans } from './components/MembershipPlans'
@@ -16,7 +15,6 @@ import { TrainingZones } from './components/TrainingZones'
 import { PersonalTraining } from './components/PersonalTraining'
 import { GroupTraining } from './components/GroupTraining'
 import { CTABanner } from './components/CTABanner'
-import { Testimonials } from './components/Testimonials'
 import { FAQ } from './components/FAQ'
 import { Contact } from './components/Contact'
 import { LandingFooter } from './components/Footer'
@@ -38,10 +36,6 @@ const Landing: React.FC = () => {
       <main className="w-full">
       <Hero />
 
-      {/* Statistics Section */}
-      <Stats />
-
-      {/* About Section */}
       <About />
 
       {/* Why Choose VYON */}
@@ -62,10 +56,6 @@ const Landing: React.FC = () => {
       {/* CTA Banner */}
       <CTABanner />
 
-      {/* Testimonials */}
-      <Testimonials />
-
-      {/* FAQ */}
       <FAQ />
 
       <Contact />

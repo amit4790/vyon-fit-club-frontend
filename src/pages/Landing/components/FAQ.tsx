@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { BUSINESS_HOURS_FAQ_ANSWER } from '../../../data/businessInfo'
 
 interface FAQItemProps {
   question: string
@@ -47,32 +48,30 @@ export const FAQ: React.FC = () => {
     {
       question: 'Do you offer trial sessions?',
       answer:
-        'Yes! We offer complimentary trial sessions for new members. Schedule a visit to experience our facilities and meet our trainers.',
+        'Enquire with our team to learn about visit options and how to experience the facility before you join.',
     },
     {
       question: 'Do trainers prepare workout plans?',
       answer:
-        'Absolutely. Our certified trainers create personalized workout plans based on your fitness level, goals, and preferences.',
+        'Our team can help you work towards your fitness goals with personalised training guidance, including workout planning based on your goals and preferences.',
     },
     {
       question: 'Are memberships transferable?',
       answer:
-        'Memberships are personal and non-transferable, but we offer various membership options including family plans.',
+        'Memberships are personal and non-transferable. Contact our team to discuss available membership options.',
     },
     {
       question: 'What are your operating hours?',
-      answer:
-        'We are open Monday-Friday 6 AM - 10 PM, Saturday 7 AM - 9 PM, and Sunday 7 AM - 8 PM. Ultimate members get 24/7 access.',
+      answer: BUSINESS_HOURS_FAQ_ANSWER,
     },
     {
       question: 'Do you have group classes?',
       answer:
-        'Yes, we offer various group classes including HIIT, strength training, functional circuits, and weekend bootcamps.',
+        "Please contact our team to confirm the currently available group training sessions, schedules and timings. We'll help you find an option that suits your fitness goals.",
     },
     {
       question: 'What payment methods do you accept?',
-      answer:
-        'We accept all major credit cards, debit cards, bank transfers, and digital payment methods like UPI and wallets.',
+      answer: 'Contact us for details about available payment options.',
     },
   ]
 

@@ -7,9 +7,10 @@
 import React, { useState, useEffect } from 'react'
 import { scrollToSection } from '../../../utils/scrollToSection'
 import { useEnquiryModal } from '../../../contexts/EnquiryModalContext'
-import { Star } from 'lucide-react'
+import { Clock } from 'lucide-react'
 import { isGymStaff } from '../../../auth/authorization'
 import { AuthService } from '../../../services/auth'
+import { BUSINESS_HOURS_DISPLAY_SHORT } from '../../../data/businessInfo'
 import heroInteriorImage from '../../../assets/images/gym/hero-interior.webp'
 
 export const Hero: React.FC = () => {
@@ -84,25 +85,16 @@ export const Hero: React.FC = () => {
             </button>
           </div>
 
-        {/* Trust Indicators */}
         <div
           className={`flex flex-col items-center gap-2 transform transition-all duration-1000 ${
             isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
           }`}
           style={{ transitionDelay: '600ms' }}
         >
-          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-xs md:text-sm text-gray-300 font-light">
-            <div className="flex gap-0.5">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={14} className="fill-yellow-400 text-yellow-400" />
-              ))}
-            </div>
-            <span className="text-gray-200 font-light">4.9 Rating</span>
-            <span className="hidden sm:inline text-gray-500">|</span>
-            <span>500+ Active Members</span>
-            <span className="hidden sm:inline text-gray-500">|</span>
-            <span>Open Daily | 5 AM - 11 PM</span>
-          </div>
+          <p className="flex flex-wrap items-center justify-center gap-2 text-xs md:text-sm text-gray-300 font-light text-center max-w-xl">
+            <Clock size={14} className="text-gray-400 flex-shrink-0" aria-hidden />
+            <span className="text-gray-200">{BUSINESS_HOURS_DISPLAY_SHORT}</span>
+          </p>
         </div>
       </div>
     </section>
