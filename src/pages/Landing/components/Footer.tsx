@@ -8,6 +8,11 @@ import { useNavigate } from 'react-router-dom'
 import { Facebook, Instagram, Twitter, Linkedin } from 'lucide-react'
 import vyonLogo from '../../../assets/images/logo/vyon-logo.jpg'
 
+type FooterNavItem = {
+  label: string
+  href: string
+}
+
 export const LandingFooter: React.FC = () => {
   const navigate = useNavigate()
 
@@ -20,36 +25,32 @@ export const LandingFooter: React.FC = () => {
     }
   }
 
-  const quickLinks = [
+  const quickLinks: FooterNavItem[] = [
     { label: 'About Us', href: '#about' },
     { label: 'Memberships', href: '#memberships' },
     { label: 'Trainers', href: '#trainers' },
-    { label: 'Blog', href: '#' },
     { label: 'FAQ', href: '#faq' },
   ]
 
-  const programs = [
+  const programs: FooterNavItem[] = [
     { label: 'HIIT Training', href: '#group-training' },
     { label: 'Group Strength', href: '#group-training' },
     { label: 'Functional Circuits', href: '#group-training' },
     { label: 'Personal Training', href: '#trainers' },
   ]
 
-  const socials = [
-    { icon: <Facebook size={16} />, label: 'Facebook' },
-    { icon: <Instagram size={16} />, label: 'Instagram' },
-    { icon: <Twitter size={16} />, label: 'Twitter' },
-    { icon: <Linkedin size={16} />, label: 'LinkedIn' },
+  const socialLabels = ['Facebook', 'Instagram', 'Twitter', 'LinkedIn']
+  const socialIcons = [
+    <Facebook key="fb" size={16} />,
+    <Instagram key="ig" size={16} />,
+    <Twitter key="tw" size={16} />,
+    <Linkedin key="in" size={16} />,
   ]
 
   return (
     <footer className="bg-[#161618] border-t border-neutral-800/80 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        
-        {/* Main Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-6">
-          
-          {/* Brand Column */}
           <div>
             <div className="flex items-center gap-2 mb-2">
               <img
@@ -66,7 +67,6 @@ export const LandingFooter: React.FC = () => {
             </p>
           </div>
 
-          {/* Quick Links Column */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-200 mb-2.5">
               Quick Links
@@ -75,6 +75,7 @@ export const LandingFooter: React.FC = () => {
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <button
+                    type="button"
                     onClick={() => handleNavClick(link.href)}
                     className="text-xs text-neutral-400 hover:text-[#8B1E3F] transition-colors bg-none border-none cursor-pointer p-0"
                   >
@@ -85,7 +86,6 @@ export const LandingFooter: React.FC = () => {
             </ul>
           </div>
 
-          {/* Programs Column (Replaces Operating Hours) */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-200 mb-2.5">
               Programs
@@ -94,6 +94,7 @@ export const LandingFooter: React.FC = () => {
               {programs.map((program) => (
                 <li key={program.label}>
                   <button
+                    type="button"
                     onClick={() => handleNavClick(program.href)}
                     className="text-xs text-neutral-400 hover:text-[#8B1E3F] transition-colors bg-none border-none cursor-pointer p-0"
                   >
@@ -104,31 +105,27 @@ export const LandingFooter: React.FC = () => {
             </ul>
           </div>
 
-          {/* Social Links Column */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-200 mb-2.5">
               Follow Us
             </h4>
             <p className="text-xs text-neutral-400 mb-3">
-              Stay connected with our fitness community.
+              Social profiles will be linked here once confirmed.
             </p>
-            <div className="flex gap-2">
-              {socials.map((social, i) => (
-                <button
-                  key={i}
-                  className="p-2 bg-[#1F1F22] border border-neutral-800 hover:border-[#8B1E3F] hover:bg-[#8B1E3F] hover:text-white rounded-lg text-neutral-300 transition-all duration-300"
-                  title={social.label}
-                  aria-label={social.label}
+            <div className="flex gap-2" aria-hidden="true">
+              {socialIcons.map((icon, i) => (
+                <span
+                  key={socialLabels[i]}
+                  className="p-2 bg-[#1F1F22] border border-neutral-800 rounded-lg text-neutral-500"
+                  title={socialLabels[i]}
                 >
-                  {social.icon}
-                </button>
+                  {icon}
+                </span>
               ))}
             </div>
           </div>
-
         </div>
 
-        {/* Bottom Bar */}
         <div className="border-t border-neutral-800/80 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
           <p className="text-center sm:text-left">
             &copy; {new Date().getFullYear()} Vyon Fit Club ·{' '}
@@ -142,29 +139,19 @@ export const LandingFooter: React.FC = () => {
               AsyncBiz
             </a>
           </p>
-          
-          <div className="flex items-center gap-4">
+
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <span className="text-neutral-500">Privacy Policy (coming soon)</span>
+            <span className="text-neutral-500">Terms of Service (coming soon)</span>
             <button
-              onClick={() => handleNavClick('#')}
-              className="hover:text-neutral-300 transition-colors bg-none border-none cursor-pointer p-0"
-            >
-              Privacy Policy
-            </button>
-            <button
-              onClick={() => handleNavClick('#')}
-              className="hover:text-neutral-300 transition-colors bg-none border-none cursor-pointer p-0"
-            >
-              Terms of Service
-            </button>
-            <button
+              type="button"
               onClick={() => handleNavClick('#contact')}
-              className="hover:text-neutral-300 transition-colors bg-none border-none cursor-pointer p-0"
+              className="hover:text-neutral-300 transition-colors bg-none border-none cursor-pointer p-0 text-neutral-500"
             >
               Contact
             </button>
           </div>
         </div>
-
       </div>
     </footer>
   )

@@ -11,10 +11,9 @@ export const About: React.FC = () => {
   const features = [
     'Premium Equipment',
     'Spacious Workout Areas',
-    'Certified Trainers',
+    'Personalised Fitness Guidance',
     'Functional Training Zone',
     'Cardio Zone',
-    '24/7 Access Available',
   ]
 
   return (
