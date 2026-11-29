@@ -6,7 +6,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Facebook, Instagram, Twitter, Linkedin } from 'lucide-react'
-import vyonLogo from '../../../assets/images/logo/vyon-logo.jpg'
+import vyonLogo from '../../../assets/images/logo/vyon-logo-footer.webp'
 
 type FooterNavItem = {
   label: string
@@ -56,6 +56,10 @@ export const LandingFooter: React.FC = () => {
               <img
                 src={vyonLogo}
                 alt="VYON"
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
                 className="h-6 w-6 rounded-md object-cover"
               />
               <span className="font-bold text-sm tracking-wider text-neutral-100">
