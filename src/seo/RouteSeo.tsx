@@ -1,7 +1,11 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { applyHomeDocumentMeta, applyNoIndexDocumentMeta } from './documentMeta'
-import { isPrivateAppRoute } from './site'
+import {
+  applyHomeDocumentMeta,
+  applyLocationSushantLokDocumentMeta,
+  applyNoIndexDocumentMeta,
+} from './documentMeta'
+import { isPrivateAppRoute, LOCATION_SUSHANT_LOK_PATH } from './site'
 
 /**
  * Syncs document title and robots meta when client-side routes change.
@@ -13,6 +17,8 @@ export function RouteSeo() {
   useEffect(() => {
     if (isPrivateAppRoute(pathname)) {
       applyNoIndexDocumentMeta()
+    } else if (pathname === LOCATION_SUSHANT_LOK_PATH) {
+      applyLocationSushantLokDocumentMeta()
     } else {
       applyHomeDocumentMeta()
     }

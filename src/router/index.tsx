@@ -40,6 +40,7 @@ const GymMemberBodyAnalysis = lazy(() => import('../pages/Gym/MemberBodyAnalysis
 const GymNewAssessment = lazy(() => import('../pages/Gym/NewAssessment'))
 const GymProgress = lazy(() => import('../pages/Gym/Progress'))
 const GymAssessmentDetail = lazy(() => import('../pages/Gym/AssessmentDetail'))
+const LocationSushantLok = lazy(() => import('../pages/Location/SushantLok'))
 
 const router = createBrowserRouter([
   {
@@ -48,6 +49,10 @@ const router = createBrowserRouter([
       {
         path: '/',
         element: <Landing />,
+      },
+      {
+        path: '/location/sushant-lok',
+        element: <LocationSushantLok />,
       },
       {
         path: '/register',

@@ -4,6 +4,7 @@
  */
 
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import {
   BUSINESS_ADDRESS_LINES,
@@ -58,7 +59,13 @@ export const Contact: React.FC = () => {
             GET IN TOUCH
           </h2>
           <p className="landing-subtitle text-neutral-400">
-            We'd love to hear from you. Reach out anytime.
+            We'd love to hear from you. Reach out anytime.{' '}
+            <Link
+              to="/location/sushant-lok"
+              className="text-[#8B1E3F] hover:text-[#a3234a] underline underline-offset-2"
+            >
+              Directions and location details
+            </Link>
           </p>
         </div>
 
