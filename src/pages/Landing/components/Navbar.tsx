@@ -8,7 +8,7 @@ import React, { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { AuthService } from '../../../api/api'
-import vyonLogo from '../../../assets/images/logo/vyon-logo.jpg'
+import vyonLogo from '../../../assets/images/logo/vyon-logo-nav.webp'
 
 export const LandingNavbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -88,6 +88,8 @@ export const LandingNavbar: React.FC = () => {
             <img
               src={vyonLogo}
               alt="VYON FIT CLUB"
+              width={96}
+              height={96}
               className="h-11 w-11 object-contain rounded transition-transform duration-300 group-hover:scale-110"
             />
             <span className="text-text-primary font-bold text-lg hidden sm:inline group-hover:text-primary transition-colors duration-200 tracking-tight">
