@@ -5,7 +5,7 @@
 
 import React from 'react'
 import { Users, TrendingUp, Zap, Calendar } from 'lucide-react'
-import groupTrainingImage from '../../../assets/images/gym/group-training.png'
+import groupTrainingImage from '../../../assets/images/gym/group-training.webp'
 
 export const GroupTraining: React.FC = () => {
   const programs = [
@@ -26,6 +26,8 @@ export const GroupTraining: React.FC = () => {
             <img
               src={groupTrainingImage}
               alt="Group Training"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />

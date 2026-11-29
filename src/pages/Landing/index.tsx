@@ -20,6 +20,7 @@ import { Testimonials } from './components/Testimonials'
 import { FAQ } from './components/FAQ'
 import { Contact } from './components/Contact'
 import { LandingFooter } from './components/Footer'
+import { GymJsonLd } from '../../seo/GymJsonLd'
 
 const Landing: React.FC = () => {
   useEffect(() => {
@@ -31,10 +32,10 @@ const Landing: React.FC = () => {
   return (
     <EnquiryModalProvider>
     <div className="w-full bg-bg-primary overflow-hidden">
-      {/* Navigation */}
+      <GymJsonLd />
       <LandingNavbar />
 
-      {/* Hero Section */}
+      <main className="w-full">
       <Hero />
 
       {/* Statistics Section */}
@@ -67,10 +68,9 @@ const Landing: React.FC = () => {
       {/* FAQ */}
       <FAQ />
 
-      {/* Contact */}
       <Contact />
+      </main>
 
-      {/* Footer */}
       <LandingFooter />
     </div>
     </EnquiryModalProvider>

@@ -4,6 +4,7 @@
 
 import { createBrowserRouter, RouterProvider, Outlet, Navigate } from 'react-router-dom'
 import { ScrollToTop } from '../components/ScrollToTop'
+import { RouteSeo } from '../seo/RouteSeo'
 import Landing from '../pages/Landing'
 import Registration from '../pages/Registration'
 import Payment from '../pages/Payment'
@@ -124,6 +125,7 @@ function ScrollToTopLayout() {
   return (
     <>
       <ScrollToTop />
+      <RouteSeo />
       <Outlet />
     </>
   )

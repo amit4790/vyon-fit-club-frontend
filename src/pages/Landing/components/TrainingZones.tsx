@@ -4,9 +4,9 @@
  */
 
 import React from 'react'
-import cardioZoneImage from '../../../assets/images/gym/cardio-zone.png'
-import functionalZoneImage from '../../../assets/images/gym/functional-zone.png'
-import strengthZoneImage from '../../../assets/images/gym/strength-zone.png'
+import cardioZoneImage from '../../../assets/images/gym/cardio-zone.webp'
+import functionalZoneImage from '../../../assets/images/gym/functional-zone.webp'
+import strengthZoneImage from '../../../assets/images/gym/strength-zone.webp'
 
 interface ZoneCardProps {
   title: string
@@ -21,6 +21,8 @@ const ZoneCard: React.FC<ZoneCardProps> = ({ title, description, image }) => {
       <img
         src={image}
         alt={title}
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
       />
 

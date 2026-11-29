@@ -5,7 +5,7 @@
 
 import React from 'react'
 import { Check } from 'lucide-react'
-import personalTrainingImage from '../../../assets/images/gym/personal-training.png'
+import personalTrainingImage from '../../../assets/images/gym/personal-training.webp'
 import { isGymStaff } from '../../../auth/authorization'
 import { useEnquiryModal } from '../../../contexts/EnquiryModalContext'
 import { AuthService } from '../../../services/auth'
@@ -67,6 +67,8 @@ export const PersonalTraining: React.FC = () => {
             <img
               src={personalTrainingImage}
               alt="Personal Training"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#161618]/60 via-transparent to-transparent" />
