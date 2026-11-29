@@ -5,7 +5,9 @@
 
 import React from 'react'
 import { Check } from 'lucide-react'
-import facilityOverviewImage from '../../../assets/images/gym/facility-overview.webp'
+import facilityOverview720 from '../../../assets/images/gym/facility-overview-720w.webp'
+import facilityOverview1280 from '../../../assets/images/gym/facility-overview-1280w.webp'
+import { LANDING_HALF_COLUMN_SIZES } from '../landingImageSizes'
 
 export const About: React.FC = () => {
   const features = [
@@ -36,8 +38,12 @@ export const About: React.FC = () => {
           {/* Image Column */}
           <div className="relative h-80 lg:h-[28rem] rounded-xl overflow-hidden border border-neutral-800 shadow-lg">
             <img
-              src={facilityOverviewImage}
+              src={facilityOverview720}
+              srcSet={`${facilityOverview720} 720w, ${facilityOverview1280} 1280w`}
+              sizes={LANDING_HALF_COLUMN_SIZES}
               alt="Facility Overview"
+              width={1672}
+              height={941}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"

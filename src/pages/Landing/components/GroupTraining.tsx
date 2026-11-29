@@ -5,7 +5,9 @@
 
 import React from 'react'
 import { Users, TrendingUp, Zap, Calendar } from 'lucide-react'
-import groupTrainingImage from '../../../assets/images/gym/group-training.webp'
+import groupTraining720 from '../../../assets/images/gym/group-training-720w.webp'
+import groupTraining1280 from '../../../assets/images/gym/group-training-1280w.webp'
+import { LANDING_HALF_COLUMN_SIZES } from '../landingImageSizes'
 
 export const GroupTraining: React.FC = () => {
   const programs = [
@@ -24,8 +26,12 @@ export const GroupTraining: React.FC = () => {
           {/* Image Container */}
           <div className="relative h-80 lg:h-[28rem] rounded-xl overflow-hidden border border-neutral-800">
             <img
-              src={groupTrainingImage}
+              src={groupTraining720}
+              srcSet={`${groupTraining720} 720w, ${groupTraining1280} 1280w`}
+              sizes={LANDING_HALF_COLUMN_SIZES}
               alt="Group Training"
+              width={1536}
+              height={1024}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"

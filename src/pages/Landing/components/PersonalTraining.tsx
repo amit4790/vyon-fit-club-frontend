@@ -5,7 +5,9 @@
 
 import React from 'react'
 import { Check } from 'lucide-react'
-import personalTrainingImage from '../../../assets/images/gym/personal-training.webp'
+import personalTraining720 from '../../../assets/images/gym/personal-training-720w.webp'
+import personalTraining1280 from '../../../assets/images/gym/personal-training-1280w.webp'
+import { LANDING_HALF_COLUMN_SIZES } from '../landingImageSizes'
 import { isGymStaff } from '../../../auth/authorization'
 import { useEnquiryModal } from '../../../contexts/EnquiryModalContext'
 import { AuthService } from '../../../services/auth'
@@ -65,8 +67,12 @@ export const PersonalTraining: React.FC = () => {
           {/* Image Column */}
           <div className="relative h-80 lg:h-[28rem] rounded-xl overflow-hidden border border-neutral-800 shadow-lg">
             <img
-              src={personalTrainingImage}
+              src={personalTraining720}
+              srcSet={`${personalTraining720} 720w, ${personalTraining1280} 1280w`}
+              sizes={LANDING_HALF_COLUMN_SIZES}
               alt="Personal Training"
+              width={1536}
+              height={1024}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"

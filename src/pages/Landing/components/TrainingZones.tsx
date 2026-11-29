@@ -4,23 +4,37 @@
  */
 
 import React from 'react'
-import cardioZoneImage from '../../../assets/images/gym/cardio-zone.webp'
-import functionalZoneImage from '../../../assets/images/gym/functional-zone.webp'
-import strengthZoneImage from '../../../assets/images/gym/strength-zone.webp'
+import cardioZone720 from '../../../assets/images/gym/cardio-zone-720w.webp'
+import cardioZone1280 from '../../../assets/images/gym/cardio-zone-1280w.webp'
+import functionalZone720 from '../../../assets/images/gym/functional-zone-720w.webp'
+import functionalZone1280 from '../../../assets/images/gym/functional-zone-1280w.webp'
+import strengthZone720 from '../../../assets/images/gym/strength-zone-720w.webp'
+import strengthZone1280 from '../../../assets/images/gym/strength-zone-1280w.webp'
+import { LANDING_ZONE_CARD_SIZES } from '../landingImageSizes'
 
 interface ZoneCardProps {
   title: string
   description: string
-  image: string
+  image720: string
+  image1280: string
 }
 
-const ZoneCard: React.FC<ZoneCardProps> = ({ title, description, image }) => {
+const ZoneCard: React.FC<ZoneCardProps> = ({
+  title,
+  description,
+  image720,
+  image1280,
+}) => {
   return (
     <div className="group relative h-80 lg:h-96 rounded-lg overflow-hidden cursor-pointer">
       {/* Image */}
       <img
-        src={image}
+        src={image720}
+        srcSet={`${image720} 720w, ${image1280} 1280w`}
+        sizes={LANDING_ZONE_CARD_SIZES}
         alt={title}
+        width={1672}
+        height={941}
         loading="lazy"
         decoding="async"
         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
@@ -45,17 +59,20 @@ export const TrainingZones: React.FC = () => {
     {
       title: 'Strength Zone',
       description: 'Premium equipment for building muscle and power',
-      image: strengthZoneImage,
+      image720: strengthZone720,
+      image1280: strengthZone1280,
     },
     {
       title: 'Functional Zone',
       description: 'Specialized area for functional training programs',
-      image: functionalZoneImage,
+      image720: functionalZone720,
+      image1280: functionalZone1280,
     },
     {
       title: 'Cardio Zone',
       description: 'State-of-the-art cardio equipment and machines',
-      image: cardioZoneImage,
+      image720: cardioZone720,
+      image1280: cardioZone1280,
     },
   ]
 
