@@ -10,7 +10,7 @@ import { useEnquiryModal } from '../../../contexts/EnquiryModalContext'
 import { Star } from 'lucide-react'
 import { isGymStaff } from '../../../auth/authorization'
 import { AuthService } from '../../../services/auth'
-import heroInteriorImage from '../../../assets/images/gym/hero-interior.png'
+import heroInteriorImage from '../../../assets/images/gym/hero-interior.webp'
 
 export const Hero: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false)
@@ -45,7 +45,9 @@ export const Hero: React.FC = () => {
       <div
         className="absolute inset-x-0 top-[45%] sm:top-[52%] bottom-6 sm:bottom-10 mx-auto flex max-w-5xl flex-col items-center justify-center px-4 sm:px-6"
       >
-        {/* Tagline */}
+        <h1 className="sr-only">
+          Vyon Fit Club — Premium gym and fitness club in Gurugram, Sushant Lok
+        </h1>
         <div
           className={`text-center transform transition-all duration-1000 ${
             isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'

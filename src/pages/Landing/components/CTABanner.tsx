@@ -4,7 +4,7 @@
  */
 
 import React from 'react'
-import ctaBannerImage from '../../../assets/images/gym/cta-banner.png'
+import ctaBannerImage from '../../../assets/images/gym/cta-banner.webp'
 import { isGymStaff } from '../../../auth/authorization'
 import { useEnquiryModal } from '../../../contexts/EnquiryModalContext'
 import { AuthService } from '../../../services/auth'

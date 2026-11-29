@@ -5,7 +5,7 @@
 
 import React from 'react'
 import { Check } from 'lucide-react'
-import facilityOverviewImage from '../../../assets/images/gym/facility-overview.png'
+import facilityOverviewImage from '../../../assets/images/gym/facility-overview.webp'
 
 export const About: React.FC = () => {
   const features = [
@@ -39,6 +39,8 @@ export const About: React.FC = () => {
             <img
               src={facilityOverviewImage}
               alt="Facility Overview"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F11]/60 via-transparent to-transparent opacity-40" />

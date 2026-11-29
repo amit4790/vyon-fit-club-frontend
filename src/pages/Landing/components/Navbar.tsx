@@ -71,7 +71,9 @@ export const LandingNavbar: React.FC = () => {
   ]
 
   return (
+    <header>
     <nav
+      aria-label="Primary"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? 'bg-bg-secondary bg-opacity-95 backdrop-blur-lg border-b border-border-light shadow-lg'
@@ -201,6 +203,7 @@ export const LandingNavbar: React.FC = () => {
         )}
       </div>
     </nav>
+    </header>
   )
 }
 

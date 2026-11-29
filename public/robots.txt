@@ -1,0 +1,6 @@
+# Vyon Fit Club public website (origin / Vercel). If Cloudflare serves a different
+# robots policy at the edge, align this file with Cloudflare (see implementation report).
+User-agent: *
+Allow: /
+
+Sitemap: https://www.vyonfitclub.com/sitemap.xml
