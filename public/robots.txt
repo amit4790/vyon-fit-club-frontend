@@ -3,16 +3,4 @@
 User-agent: *
 Allow: /
 
-Disallow: /admin
-Disallow: /admin/
-Disallow: /member
-Disallow: /member/
-Disallow: /trainer
-Disallow: /trainer/
-Disallow: /gym
-Disallow: /gym/
-Disallow: /login
-Disallow: /register
-Disallow: /payment
-
 Sitemap: https://www.vyonfitclub.com/sitemap.xml
