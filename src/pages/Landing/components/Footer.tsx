@@ -30,6 +30,7 @@ export const LandingFooter: React.FC = () => {
     { label: 'Memberships', href: '#memberships' },
     { label: 'Trainers', href: '#trainers' },
     { label: 'FAQ', href: '#faq' },
+    { label: 'Gym location (Sushant Lok)', href: '/location/sushant-lok' },
   ]
 
   const programs: FooterNavItem[] = [

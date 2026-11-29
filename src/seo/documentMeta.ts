@@ -1,9 +1,4 @@
-import {
-  DEFAULT_OG_IMAGE,
-  HOME_DESCRIPTION,
-  HOME_TITLE,
-  SITE_URL,
-} from './site'
+import { getHomePageHeadMeta, getLocationSushantLokHeadMeta } from './site'
 
 function upsertMeta(
   selector: string,
@@ -28,8 +23,8 @@ function upsertLink(rel: string, href: string): void {
   el.href = href
 }
 
-export function applyHomeDocumentMeta(): void {
-  document.title = HOME_TITLE
+function applyPublicPageHeadMeta(meta: ReturnType<typeof getHomePageHeadMeta>): void {
+  document.title = meta.title
 
   upsertMeta(
     'meta[name="description"]',
@@ -38,7 +33,7 @@ export function applyHomeDocumentMeta(): void {
       m.name = 'description'
       return m
     },
-    HOME_DESCRIPTION,
+    meta.description,
   )
 
   upsertMeta(
@@ -48,20 +43,12 @@ export function applyHomeDocumentMeta(): void {
       m.name = 'robots'
       return m
     },
-    'index, follow',
+    meta.robots,
   )
 
-  upsertLink('canonical', `${SITE_URL}/`)
+  upsertLink('canonical', meta.canonicalUrl)
 
-  const ogPairs: [string, string][] = [
-    ['og:type', 'website'],
-    ['og:url', `${SITE_URL}/`],
-    ['og:title', HOME_TITLE],
-    ['og:description', HOME_DESCRIPTION],
-    ['og:image', DEFAULT_OG_IMAGE],
-    ['og:site_name', 'Vyon Fit Club'],
-  ]
-  for (const [property, content] of ogPairs) {
+  for (const [property, content] of meta.og) {
     upsertMeta(
       `meta[property="${property}"]`,
       () => {
@@ -73,13 +60,7 @@ export function applyHomeDocumentMeta(): void {
     )
   }
 
-  const twitterPairs: [string, string][] = [
-    ['twitter:card', 'summary_large_image'],
-    ['twitter:title', HOME_TITLE],
-    ['twitter:description', HOME_DESCRIPTION],
-    ['twitter:image', DEFAULT_OG_IMAGE],
-  ]
-  for (const [name, content] of twitterPairs) {
+  for (const [name, content] of meta.twitter) {
     upsertMeta(
       `meta[name="${name}"]`,
       () => {
@@ -90,6 +71,14 @@ export function applyHomeDocumentMeta(): void {
       content,
     )
   }
+}
+
+export function applyHomeDocumentMeta(): void {
+  applyPublicPageHeadMeta(getHomePageHeadMeta())
+}
+
+export function applyLocationSushantLokDocumentMeta(): void {
+  applyPublicPageHeadMeta(getLocationSushantLokHeadMeta())
 }
 
 export function applyNoIndexDocumentMeta(): void {
