@@ -3,7 +3,6 @@
  * User registration with selected membership plan
  */
 
-import React from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { WebsiteLegalNotice } from '../../components/legal/WebsiteLegalNotice'
 import { ArrowLeft } from 'lucide-react'
@@ -34,9 +33,6 @@ export default function Register() {
   const location = useLocation()
   const state = location.state as LocationState | null
   const selectedPlan = state?.selectedPlan
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault()
-  }
 
   return (
     <div className="w-full bg-bg-primary">
@@ -69,7 +65,7 @@ export default function Register() {
             {/* Registration Form */}
             <div className="lg:col-span-2 lg:max-w-2xl">
               <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 border border-border-light">
-                <form className="space-y-5" onSubmit={handleSubmit}>
+                <form className="space-y-5">
                   {/* Name Field */}
                   <div>
                     <label className="block text-text-primary font-medium mb-2">
