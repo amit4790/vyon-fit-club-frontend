@@ -1,7 +1,6 @@
 ﻿/**
- * Registration Page (Step 1 of Onboarding)
- * Collect customer information only
- * Matches Landing Page design system
+ * @deprecated Not routed — public self-registration is disabled.
+ * See `src/pages/Public/MembershipEnquiryOnly.tsx`. Kept for reference only.
  */
 
 import { useState } from 'react'

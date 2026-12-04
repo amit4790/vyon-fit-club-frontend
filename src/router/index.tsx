@@ -11,8 +11,7 @@ import Landing from '../pages/Landing'
 import { AuthService } from '../services/auth'
 import { USER_ROLES } from '../auth/roles'
 
-const Registration = lazy(() => import('../pages/Registration'))
-const Payment = lazy(() => import('../pages/Payment'))
+const MembershipEnquiryOnly = lazy(() => import('../pages/Public/MembershipEnquiryOnly'))
 const Login = lazy(() => import('../pages/Login'))
 const Admin = lazy(() => import('../pages/Admin'))
 const AdminEnquiries = lazy(() => import('../pages/Admin/Enquiries'))
@@ -74,7 +73,11 @@ const router = createBrowserRouter([
       },
       {
         path: '/register',
-        element: <Registration />,
+        element: (
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <MembershipEnquiryOnly />
+          </Suspense>
+        ),
       },
       {
         path: '/memberships',
@@ -82,7 +85,11 @@ const router = createBrowserRouter([
       },
       {
         path: '/payment',
-        element: <Payment />,
+        element: (
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <MembershipEnquiryOnly />
+          </Suspense>
+        ),
       },
       {
         path: '/login',
