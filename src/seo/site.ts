@@ -12,6 +12,17 @@ export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.webp`
 /** Public marketing location page (indexable). */
 export const LOCATION_SUSHANT_LOK_PATH = '/location/sushant-lok'
 
+/** Public membership marketing page (indexable). */
+export const MEMBERSHIPS_MARKETING_PATH = '/memberships'
+
+export const MEMBERSHIPS_MARKETING_CANONICAL = `${SITE_URL}${MEMBERSHIPS_MARKETING_PATH}`
+
+export const MEMBERSHIPS_MARKETING_TITLE =
+  'Gym Membership Plans in Sushant Lok, Gurugram | Vyon Fit Club'
+
+export const MEMBERSHIPS_MARKETING_DESCRIPTION =
+  'Compare Vyon Fit Club membership tiers — Basic, Advance and Pro — in Sector 43, Gurugram. See benefits and enquire; our team handles joining. No online checkout.'
+
 export const LOCATION_SUSHANT_LOK_CANONICAL = `${SITE_URL}${LOCATION_SUSHANT_LOK_PATH}`
 
 export const LOCATION_SUSHANT_LOK_TITLE =
@@ -108,6 +119,29 @@ export function getLocationSushantLokHeadMeta(): PublicPageHeadMeta {
       ['twitter:card', 'summary_large_image'],
       ['twitter:title', LOCATION_SUSHANT_LOK_TITLE],
       ['twitter:description', LOCATION_SUSHANT_LOK_DESCRIPTION],
+      ['twitter:image', DEFAULT_OG_IMAGE],
+    ],
+  }
+}
+
+export function getMembershipsMarketingHeadMeta(): PublicPageHeadMeta {
+  return {
+    title: MEMBERSHIPS_MARKETING_TITLE,
+    description: MEMBERSHIPS_MARKETING_DESCRIPTION,
+    canonicalUrl: MEMBERSHIPS_MARKETING_CANONICAL,
+    robots: 'index, follow',
+    og: [
+      ['og:type', 'website'],
+      ['og:url', MEMBERSHIPS_MARKETING_CANONICAL],
+      ['og:title', MEMBERSHIPS_MARKETING_TITLE],
+      ['og:description', MEMBERSHIPS_MARKETING_DESCRIPTION],
+      ['og:image', DEFAULT_OG_IMAGE],
+      ['og:site_name', 'Vyon Fit Club'],
+    ],
+    twitter: [
+      ['twitter:card', 'summary_large_image'],
+      ['twitter:title', MEMBERSHIPS_MARKETING_TITLE],
+      ['twitter:description', MEMBERSHIPS_MARKETING_DESCRIPTION],
       ['twitter:image', DEFAULT_OG_IMAGE],
     ],
   }

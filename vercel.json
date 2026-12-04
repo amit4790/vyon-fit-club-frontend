@@ -45,10 +45,6 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "source": "/memberships",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
-    },
-    {
       "source": "/privacy",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },

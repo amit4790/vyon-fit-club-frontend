@@ -2,6 +2,7 @@
  * Post-build: prerender public marketing pages into static HTML shells.
  * - `/` → dist/index.html
  * - `/location/sushant-lok` → dist/location/sushant-lok/index.html
+ * - `/memberships` → dist/memberships/index.html
  * Anonymous visitor only (localStorage stubbed in SSR entry via setup-globals).
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -17,9 +18,14 @@ const locationIndexPath = join(locationDir, 'index.html')
 
 let renderHomeMarkup
 let buildLocationSushantLokIndexHtml
+let buildMembershipsMarketingIndexHtml
 try {
   const moduleUrl = pathToFileURL(ssrEntry).href
-  ;({ renderHomeMarkup, buildLocationSushantLokIndexHtml } = await import(moduleUrl))
+  ;({
+    renderHomeMarkup,
+    buildLocationSushantLokIndexHtml,
+    buildMembershipsMarketingIndexHtml,
+  } = await import(moduleUrl))
 } catch (err) {
   console.error('[prerender] Failed to load SSR bundle:', ssrEntry)
   console.error(err)
@@ -82,4 +88,30 @@ mkdirSync(locationDir, { recursive: true })
 writeFileSync(locationIndexPath, locationHtml, 'utf8')
 console.log(
   `[prerender] Location: wrote dist/location/sushant-lok/index.html (${(Buffer.byteLength(locationHtml, 'utf8') / 1024).toFixed(1)} KiB)`,
+)
+
+const membershipsDir = join(distDir, 'memberships')
+const membershipsIndexPath = join(membershipsDir, 'index.html')
+
+let membershipsHtml
+try {
+  membershipsHtml = buildMembershipsMarketingIndexHtml(templateHtml)
+} catch (err) {
+  console.error('[prerender] buildMembershipsMarketingIndexHtml() failed')
+  console.error(err)
+  process.exit(1)
+}
+
+if (
+  !membershipsHtml.includes('<div id="root">') ||
+  membershipsHtml.includes('<div id="root"></div>')
+) {
+  console.error('[prerender] Memberships HTML missing populated #root')
+  process.exit(1)
+}
+
+mkdirSync(membershipsDir, { recursive: true })
+writeFileSync(membershipsIndexPath, membershipsHtml, 'utf8')
+console.log(
+  `[prerender] Memberships: wrote dist/memberships/index.html (${(Buffer.byteLength(membershipsHtml, 'utf8') / 1024).toFixed(1)} KiB)`,
 )

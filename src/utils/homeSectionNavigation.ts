@@ -1,4 +1,5 @@
 import type { NavigateFunction } from 'react-router-dom'
+import { MEMBERSHIPS_MARKETING_PATH } from '../seo/site'
 import { scrollToSection } from './scrollToSection'
 
 /**
@@ -11,6 +12,18 @@ export function navigateToHomeSection(
 ): void {
   if (target.startsWith('#')) {
     const sectionId = target.slice(1)
+    if (sectionId === 'memberships') {
+      if (pathname === '/') {
+        scrollToSection(sectionId)
+        return
+      }
+      if (pathname === MEMBERSHIPS_MARKETING_PATH) {
+        scrollToSection(sectionId)
+        return
+      }
+      navigate(MEMBERSHIPS_MARKETING_PATH)
+      return
+    }
     if (pathname === '/') {
       scrollToSection(sectionId)
       return

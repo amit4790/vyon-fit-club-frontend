@@ -7,11 +7,15 @@ import { RouteLoadingFallback } from '../components/RouteLoadingFallback'
 import { RouteSeo } from '../seo/RouteSeo'
 import Landing from '../pages/Landing'
 import LocationSushantLok from '../pages/Location/SushantLok'
+import MembershipsMarketing from '../pages/Public/MembershipsMarketing'
 import { patchIndexHtmlHead } from '../seo/patchIndexHtml'
 import {
   getLocationSushantLokHeadMeta,
+  getMembershipsMarketingHeadMeta,
   HOME_DESCRIPTION,
+  LOCATION_SUSHANT_LOK_DESCRIPTION,
   LOCATION_SUSHANT_LOK_PATH,
+  MEMBERSHIPS_MARKETING_PATH,
 } from '../seo/site'
 import type { ReactNode } from 'react'
 
@@ -55,6 +59,23 @@ export function buildLocationSushantLokIndexHtml(templateHtml: string): string {
   const locationMeta = getLocationSushantLokHeadMeta()
   return patchIndexHtmlHead(withRoot, locationMeta, {
     forbidInDescription: [HOME_DESCRIPTION],
+  })
+}
+
+export function renderMembershipsMarketingMarkup(): string {
+  return renderToStaticMarkup(
+    <PrerenderTree path={MEMBERSHIPS_MARKETING_PATH}>
+      <MembershipsMarketing />
+    </PrerenderTree>,
+  )
+}
+
+export function buildMembershipsMarketingIndexHtml(templateHtml: string): string {
+  const markup = renderMembershipsMarketingMarkup()
+  const withRoot = injectRootMarkup(templateHtml, markup)
+  const meta = getMembershipsMarketingHeadMeta()
+  return patchIndexHtmlHead(withRoot, meta, {
+    forbidInDescription: [HOME_DESCRIPTION, LOCATION_SUSHANT_LOK_DESCRIPTION],
   })
 }
 
