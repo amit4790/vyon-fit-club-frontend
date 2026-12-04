@@ -106,17 +106,16 @@ export function PrivacyPolicyContent() {
           clear site data.
         </p>
         <p>
-          <strong>Onboarding UI:</strong> The <code>/register</code> screen collects name, email,
-          phone, age, gender, emergency contact and password fields. Those values are passed to later
-          onboarding steps via in-browser navigation state. The payment step in this codebase calls{' '}
-          <code className="text-neutral-300">adminService.createMember</code> with profile fields
-          (not the password) and uses the same HTTP client that attaches an Authorization header{' '}
-          <strong>only when a token is already in local storage</strong>. There is no separate
-          public member-registration API defined in the frontend API configuration today.
+          <strong>Public website:</strong> We do not offer self-service member registration or
+          public online checkout. Legacy URLs such as <code>/register</code> and{' '}
+          <code>/payment</code> direct visitors to enquire with our team instead of creating an
+          account.
         </p>
         <p>
-          Whether self-service checkout is enabled in production, and how passwords become member
-          login credentials, must be confirmed operationally before this section is treated as final.
+          <strong>Member accounts:</strong> Gym staff create member profiles using authorised admin
+          tools. Members who need portal access sign in with credentials issued or reset by staff
+          (see <code>POST /api/auth/login</code>). There is no public API to create member accounts
+          without staff authentication.
         </p>
       </LegalSection>
 

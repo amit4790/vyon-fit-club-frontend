@@ -1,6 +1,6 @@
 ﻿/**
- * Membership Selection Page (Step 2 of Onboarding)
- * Choose membership plan - Matches Landing Page design
+ * @deprecated Not routed — `/memberships` redirects to `/#memberships` (enquiry-only marketing).
+ * Staff assign plans in admin. Kept for reference only.
  */
 
 import { useEffect, useMemo, useState } from 'react'

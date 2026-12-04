@@ -1,6 +1,5 @@
 ﻿/**
- * Registration Page
- * User registration with selected membership plan
+ * @deprecated Not routed — legacy alternate registration UI. Do not wire without product approval.
  */
 
 import { useLocation, useNavigate } from 'react-router-dom'

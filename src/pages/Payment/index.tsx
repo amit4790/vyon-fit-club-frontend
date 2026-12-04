@@ -1,6 +1,6 @@
 ﻿/**
- * Payment Page (Step 3 of Onboarding)
- * Order summary and payment method selection - Matches Landing Page design
+ * @deprecated Not routed — public checkout is disabled.
+ * Staff use `/admin/subscriptions/:id/payment`. Kept for reference only.
  */
 
 import { useState, useEffect } from 'react'

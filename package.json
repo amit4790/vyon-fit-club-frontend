@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build && vite build --ssr src/prerender/entry-prerender.tsx --outDir dist/ssr && node scripts/prerender-home.mjs",
+    "build": "tsc && node scripts/verify-no-public-onboarding.mjs && vite build && vite build --ssr src/prerender/entry-prerender.tsx --outDir dist/ssr && node scripts/prerender-home.mjs",
     "preview": "vite preview",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
