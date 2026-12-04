@@ -1,6 +1,7 @@
 import {
   getHomePageHeadMeta,
   getLocationSushantLokHeadMeta,
+  getMembershipsMarketingHeadMeta,
   getPrivacyPolicyHeadMeta,
   getTermsOfServiceHeadMeta,
 } from './site'
@@ -84,6 +85,10 @@ export function applyHomeDocumentMeta(): void {
 
 export function applyLocationSushantLokDocumentMeta(): void {
   applyPublicPageHeadMeta(getLocationSushantLokHeadMeta())
+}
+
+export function applyMembershipsMarketingDocumentMeta(): void {
+  applyPublicPageHeadMeta(getMembershipsMarketingHeadMeta())
 }
 
 export function applyPrivacyPolicyDocumentMeta(): void {

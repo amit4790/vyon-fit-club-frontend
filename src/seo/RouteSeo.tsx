@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import {
   applyHomeDocumentMeta,
   applyLocationSushantLokDocumentMeta,
+  applyMembershipsMarketingDocumentMeta,
   applyNoIndexDocumentMeta,
   applyPrivacyPolicyDocumentMeta,
   applyTermsOfServiceDocumentMeta,
@@ -10,6 +11,7 @@ import {
 import {
   isPrivateAppRoute,
   LOCATION_SUSHANT_LOK_PATH,
+  MEMBERSHIPS_MARKETING_PATH,
   PRIVACY_POLICY_PATH,
   TERMS_OF_SERVICE_PATH,
 } from './site'
@@ -30,6 +32,8 @@ export function RouteSeo() {
       applyNoIndexDocumentMeta()
     } else if (pathname === LOCATION_SUSHANT_LOK_PATH) {
       applyLocationSushantLokDocumentMeta()
+    } else if (pathname === MEMBERSHIPS_MARKETING_PATH) {
+      applyMembershipsMarketingDocumentMeta()
     } else {
       applyHomeDocumentMeta()
     }
