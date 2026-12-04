@@ -118,7 +118,7 @@ function MembershipsMarketingContent() {
           <div className="landing-container">
             <MembershipPricedPlanSection
               headingId="membership-plans-heading"
-              sectionSubtitle="Prices shown include applicable tax. Select a duration to compare tiers — our team confirms details when you enquire."
+              sectionSubtitle="Membership prices are listed before GST. Applicable GST is shown separately. Select a duration to compare plans — our team confirms details when you enquire."
               showEnquire={showEnquire}
               onEnquire={(planInterest) => openMembershipEnquiry(planInterest)}
             />
