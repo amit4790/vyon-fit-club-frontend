@@ -230,16 +230,18 @@ const PricedPlanCard: React.FC<PricedPlanCardProps> = ({
         <p className="text-xs text-text-secondary mb-4 leading-relaxed">{description}</p>
       ) : null}
 
-      <div className="mb-6 min-h-[5.5rem]">
+      <div className="mb-6 min-h-[6.5rem]">
         <p className="text-3xl font-bold text-primary leading-tight">
-          {formatCurrency(selectedOption.total_price)}
+          {formatCurrency(selectedOption.base_price)}
           <span className="text-base font-medium text-text-secondary ml-1">
             {formatPlanDurationSuffix(selectedOption.duration_label)}
           </span>
         </p>
-        <p className="text-xs text-text-secondary mt-2">
-          Inclusive of applicable tax ({selectedOption.tax_percent}% GST on{' '}
-          {formatCurrency(selectedOption.base_price)})
+        <p className="text-sm text-text-secondary mt-2">
+          + {selectedOption.tax_percent}% GST ({formatCurrency(selectedOption.tax_amount)})
+        </p>
+        <p className="text-xs text-text-secondary mt-1">
+          Total payable: {formatCurrency(selectedOption.total_price)}
         </p>
       </div>
 
