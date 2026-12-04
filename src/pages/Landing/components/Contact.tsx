@@ -59,7 +59,8 @@ export const Contact: React.FC = () => {
             GET IN TOUCH
           </h2>
           <p className="landing-subtitle text-neutral-400">
-            We'd love to hear from you. Reach out anytime.{' '}
+            We'd love to hear from you. Call, email, or send an enquiry — we'll respond as soon as we
+            can.{' '}
             <Link
               to="/location/sushant-lok"
               className="text-[#8B1E3F] hover:text-[#a3234a] underline underline-offset-2"

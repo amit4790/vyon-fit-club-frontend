@@ -9,7 +9,11 @@ import { navigateToHomeSection } from '../../../utils/homeSectionNavigation'
 import { Facebook, Instagram, MessageCircle, Youtube, type LucideIcon } from 'lucide-react'
 import vyonLogo from '../../../assets/images/logo/vyon-logo-footer.webp'
 import { getActivePublicSocialLinks, type PublicSocialLink } from '../../../data/socialLinks'
-import { PRIVACY_POLICY_PATH, TERMS_OF_SERVICE_PATH } from '../../../seo/site'
+import {
+  MEMBERSHIPS_MARKETING_PATH,
+  PRIVACY_POLICY_PATH,
+  TERMS_OF_SERVICE_PATH,
+} from '../../../seo/site'
 
 type FooterNavItem = {
   label: string
@@ -34,7 +38,7 @@ export const LandingFooter: React.FC = () => {
 
   const quickLinks: FooterNavItem[] = [
     { label: 'About Us', href: '#about' },
-    { label: 'Memberships', href: '#memberships' },
+    { label: 'Memberships', href: MEMBERSHIPS_MARKETING_PATH },
     { label: 'Trainers', href: '#trainers' },
     { label: 'FAQ', href: '#faq' },
     { label: 'Gym location (Sushant Lok)', href: '/location/sushant-lok' },

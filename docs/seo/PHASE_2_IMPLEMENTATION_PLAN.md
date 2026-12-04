@@ -1,0 +1,239 @@
+# Phase 2 — Implementation Plan (Organic Growth)
+
+**Prerequisites:** Phase 1 deployed (`6f8b12f`); Phase 2A audit approved  
+**Out of scope for this plan document:** Cloudflare DNS/proxy changes, Render/Neon, ZKTeco `adms.vyonfitclub.com`, Next.js migration, paid SEO tools
+
+---
+
+## Prioritization framework
+
+| Priority | Meaning |
+|----------|---------|
+| P0 | Trust / correctness blockers (hours, false claims, NAP) |
+| P1 | High impact organic + local, low infra risk |
+| P2 | New URLs + rendering + performance depth |
+| P3 | GBP operations, citations, ongoing content |
+
+Effort: **S** (≤1 day), **M** (2–4 days), **L** (1–2 weeks with content waits)
+
+---
+
+## Track A — Technical (engineering)
+
+### A1. Content correctness on existing homepage (P0, S)
+
+**Impact:** Trust, local consistency, avoids misleading FAQ/schema expansion  
+**Work:**
+
+- Owner provides authoritative hours → update Hero, Contact, FAQ, About (remove or correct “24/7” / “Ultimate 24/7” unless true)  
+- Align hero stats/testimonials strategy: label as illustrative **or** replace with GBP-linked review CTA **or** remove  
+- Fix footer dead links (Blog, Privacy, Terms) — real pages or remove  
+- Add working social URLs or remove icons  
+
+**Dependencies:** Business confirmation (hours, 24/7, testimonials)  
+**Risks:** Low code risk; high reputational risk if skipped  
+
+### A2. Hyperlocal on-page enhancement on `/` (P1, S)
+
+**Impact:** Better relevance for Sector 43 / Sushant Lok queries without new URLs  
+**Work:**
+
+- Visible or sr-only H1 refinement including locality (per brand choice)  
+- First paragraph in About/Contact with natural local terms  
+- Improve map: embed Google Maps iframe (no API key needed for basic embed) using verified address  
+- Strengthen image `alt` with gym name + locality where natural  
+
+**Dependencies:** Map embed policy, hours in Contact  
+**GSC:** Monitor impressions queries after 4–8 weeks  
+
+### A3. Public page architecture + router migration (P1, M)
+
+**Impact:** Multiple indexable intents  
+**Work:**
+
+- Introduce `PublicLayout` (Navbar, Footer, `EnquiryModalProvider`, `GymJsonLd` scope per page)  
+- Add routes **only** for approved pages in keyword map  
+- **Memberships routing:**  
+  - Marketing: `/memberships` → real page (indexable)  
+  - Onboarding: keep `/register` noindex OR new `/join` path; do **not** resurrect admin `getPlanCatalog` on public marketing URL without auth strategy  
+- Extend `src/seo/site.ts` + `documentMeta.ts` for per-route title/description/canonical  
+- Update `sitemap.xml` + optional `lastmod`  
+
+**Dependencies:** Content for each URL (Track B)  
+**Risks:** Breaking `Registration` navigation; regression test enquiry + register flows  
+
+### A4. Selective static prerender (P1, M–L)
+
+**Impact:** Meaningful HTML for crawlers; better link previews  
+**Approach (lowest risk order):**
+
+1. **Spike branch:** `vite-plugin-prerender` (or equivalent) on Vercel build with routes: `/` only  
+2. Verify `dist/` contains HTML with body text; curl prod preview  
+3. Expand to new public routes  
+4. Confirm Vercel serves static HTML before SPA rewrite (filesystem first — already standard)  
+5. **Exclude** all private routes from prerender list  
+
+**Dependencies:** Vercel build time/memory (Puppeteer/chromium); may need `install-chrome` on CI  
+**Risks:** Hydration mismatch, build failures; **do not add dependency to main until spike passes**  
+**Not:** Next.js, edge SSR  
+
+**Alternative if prerender fails on free tier:** Ship Track A2 + B first; rely on Google JS rendering short term  
+
+### A5. Performance — homepage-first (P2, M)
+
+**Impact:** CWV, rankings indirect  
+**Work:**
+
+- Lazy-load admin/member/trainer route trees via `React.lazy` in router (homepage visitors avoid 893 KB feature payload)  
+- Hero LCP: optional `<img fetchpriority="high">` layer (preserve design)  
+- Preload hero WebP in `index.html` for `/` only  
+- Review Cloudflare Insights necessity  
+
+**Dependencies:** QA all admin flows after code-split  
+**Measured baseline:** Prod JS ~893 KB, hero ~164 KB (2026-11-29)  
+
+### A6. Structured data evolution (P2, S)
+
+**Impact:** Rich results eligibility (not guaranteed)  
+**Work:**
+
+- After hours confirmed: add `openingHoursSpecification` to JSON-LD  
+- After map live: consider `hasMap` URL to Google Maps  
+- **Never** add `AggregateRating` unless tied to verified third-party source  
+
+**Dependencies:** Owner hours; no GBP API integration  
+
+### A7. SEO hygiene automation (P3, S)
+
+- `scripts/generate-sitemap.ts` from route manifest  
+- CI check: sitemap URLs return 200 on preview  
+- Document Cloudflare robots + origin parity in `docs/seo/README.md`  
+
+---
+
+## Track B — Content (owner / marketing)
+
+| ID | Deliverable | Page | Effort |
+|----|-------------|------|--------|
+| B1 | Authoritative hours + access policy | `/`, location, GBP | Owner |
+| B2 | 300–600 word memberships explainer | `/memberships` | Owner + dev layout |
+| B3 | PT process + enquiry CTA | `/personal-training` | Reuse + short copy |
+| B4 | Class types + schedule (if real) | `/group-training` | Owner schedule |
+| B5 | Location/directions + parking | `/location/sushant-lok` | Owner |
+| B6 | Testimonial policy | Homepage | Legal/owner |
+| B7 | Privacy Policy + Terms (minimal) | Footer URLs | Owner/legal |
+
+**Rule:** No prices on public site unless business explicitly reverses enquiry-only policy.
+
+---
+
+## Track C — Google Business Profile (operations, no code)
+
+See **PHASE_2_SEO_AUDIT.md Appendix A**.
+
+**Sequence:**
+
+1. Fix website NAP + hours (Track B1)  
+2. Update GBP to match exactly  
+3. Add photos + services  
+4. Review response playbook  
+5. Submit sitemap in **Search Console** after new URLs exist  
+
+**Requires:** Owner GBP manager access, Search Console property verification (`www` prefix)
+
+---
+
+## Track D — Analytics & measurement
+
+| Item | Access needed | Purpose |
+|------|---------------|---------|
+| Google Search Console | Owner | Queries, indexing, CWV field |
+| Google Analytics 4 | Owner | Landing page engagement, enquiry events |
+| Vercel Analytics | Optional (free tier) | RUM without new vendor |
+
+**Engineering:** Add GSC verification meta tag via `index.html` when owner provides token — small change, post-approval.
+
+**Enquiry conversion:** Track `submitEnquiry` success as GA4 event (optional, privacy review).
+
+---
+
+## Dependencies graph (simplified)
+
+```
+Hours confirmation (B1)
+    → Fix homepage copy (A1)
+    → JSON-LD hours (A6)
+    → GBP update (C)
+
+Location copy (B5) + map embed (A2)
+    → /location/sushant-lok (A3)
+    → Sitemap entry
+
+Prerender spike (A4)
+    → Multi-page rollout (A3)
+    → Sitemap growth
+
+Router /memberships fix (A3)
+    → Memberships content (B2)
+```
+
+---
+
+## Risks register
+
+| Risk | Mitigation |
+|------|------------|
+| Cloudflare robots drift | Periodic curl check; no blind DNS edits |
+| ADMS subdomain conflated with www changes | **Never** touch `adms.vyonfitclub.com` in www SEO work |
+| Thin duplicate pages | Gate each URL on unique word count + owner sign-off |
+| Prerender breaks enquiry modal | UAT on preview; exclude interactive-only paths |
+| `/memberships` breaks registration | Router contract + E2E smoke |
+| Fabricated reviews/hours | Owner audit sign-off checklist |
+
+---
+
+## Complexity estimates (engineering-only, after approval)
+
+| Phase slice | Effort | Impact |
+|-------------|--------|--------|
+| A1 + A2 | S | High trust/local on `/` |
+| A3 first URL (`/location/...`) | M | High local intent |
+| A4 prerender spike | M | High crawl/snippet |
+| A3 full service URLs (3 pages) | M | Medium-high breadth |
+| A5 code-split | M | Medium performance |
+| A6 schema hours | S | Low–medium |
+
+---
+
+## Recommended implementation sequence
+
+1. **P0 — Owner workshop (no code):** hours, 24/7, classes schedule, testimonials, pickleball, public prices policy.  
+2. **A1 — Homepage truth fixes** (deploy quickly).  
+3. **A2 — Map embed + local copy on `/`.**  
+4. **A4 — Prerender spike on preview** ( `/` only ).  
+5. **A3 + B5 — `/location/sushant-lok`** first new URL (highest local ROI).  
+6. **GSC + sitemap submit** (owner).  
+7. **A3 + B2/B3/B4 — Service pages** one at a time with prerender + sitemap.  
+8. **C — GBP alignment** after website NAP stable.  
+9. **A5 — Code-split** when bandwidth allows.  
+
+---
+
+## What not to do in Phase 2 implementation
+
+- Pickleball page without facility  
+- Public trainer roster without verified bios  
+- Paid rank trackers / AI content farms  
+- Cloudflare/WAF changes affecting ADMS  
+- Backend membership API exposure for public pricing  
+- Review schema from on-page testimonials  
+
+---
+
+## Approval gates before coding
+
+- [ ] This audit + page map + plan approved  
+- [ ] Hours / 24/7 / testimonials decisions documented  
+- [ ] First URL chosen (recommend `/location/sushant-lok`)  
+- [ ] Prerender spike go/no-go  
+- [ ] Memberships routing strategy signed off  
