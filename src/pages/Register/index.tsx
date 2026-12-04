@@ -4,6 +4,7 @@
  */
 
 import { useLocation, useNavigate } from 'react-router-dom'
+import { WebsiteLegalNotice } from '../../components/legal/WebsiteLegalNotice'
 import { ArrowLeft } from 'lucide-react'
 import { LandingNavbar } from '../Landing/components/Navbar'
 import { LandingFooter } from '../Landing/components/Footer'
@@ -125,17 +126,7 @@ export default function Register() {
                     />
                   </div>
 
-                  {/* Terms Checkbox */}
-                  <div className="flex items-start gap-3">
-                    <input
-                      type="checkbox"
-                      id="terms"
-                      className="mt-1 w-4 h-4 accent-primary"
-                    />
-                    <label htmlFor="terms" className="text-text-secondary text-sm">
-                      I agree to the Terms & Conditions and Privacy Policy
-                    </label>
-                  </div>
+                  <WebsiteLegalNotice />
 
                   {/* Submit Button */}
                   <button

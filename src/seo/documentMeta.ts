@@ -1,4 +1,9 @@
-import { getHomePageHeadMeta, getLocationSushantLokHeadMeta } from './site'
+import {
+  getHomePageHeadMeta,
+  getLocationSushantLokHeadMeta,
+  getPrivacyPolicyHeadMeta,
+  getTermsOfServiceHeadMeta,
+} from './site'
 
 function upsertMeta(
   selector: string,
@@ -79,6 +84,14 @@ export function applyHomeDocumentMeta(): void {
 
 export function applyLocationSushantLokDocumentMeta(): void {
   applyPublicPageHeadMeta(getLocationSushantLokHeadMeta())
+}
+
+export function applyPrivacyPolicyDocumentMeta(): void {
+  applyPublicPageHeadMeta(getPrivacyPolicyHeadMeta())
+}
+
+export function applyTermsOfServiceDocumentMeta(): void {
+  applyPublicPageHeadMeta(getTermsOfServiceHeadMeta())
 }
 
 export function applyNoIndexDocumentMeta(): void {

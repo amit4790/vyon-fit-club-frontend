@@ -52,6 +52,44 @@ export function getHomePageHeadMeta(): PublicPageHeadMeta {
   }
 }
 
+function getLegalPlaceholderPageHeadMeta(
+  pageTitle: string,
+  path: string,
+): PublicPageHeadMeta {
+  const title = `${pageTitle} | Vyon Fit Club`
+  const description = `${pageTitle} for Vyon Fit Club, Gurugram.`
+  const canonicalUrl = `${SITE_URL}${path}`
+
+  return {
+    title,
+    description,
+    canonicalUrl,
+    robots: 'noindex, follow',
+    og: [
+      ['og:type', 'website'],
+      ['og:url', canonicalUrl],
+      ['og:title', title],
+      ['og:description', description],
+      ['og:image', DEFAULT_OG_IMAGE],
+      ['og:site_name', 'Vyon Fit Club'],
+    ],
+    twitter: [
+      ['twitter:card', 'summary_large_image'],
+      ['twitter:title', title],
+      ['twitter:description', description],
+      ['twitter:image', DEFAULT_OG_IMAGE],
+    ],
+  }
+}
+
+export function getPrivacyPolicyHeadMeta(): PublicPageHeadMeta {
+  return getLegalPlaceholderPageHeadMeta('Privacy Policy', PRIVACY_POLICY_PATH)
+}
+
+export function getTermsOfServiceHeadMeta(): PublicPageHeadMeta {
+  return getLegalPlaceholderPageHeadMeta('Website Terms of Use', TERMS_OF_SERVICE_PATH)
+}
+
 export function getLocationSushantLokHeadMeta(): PublicPageHeadMeta {
   return {
     title: LOCATION_SUSHANT_LOK_TITLE,
@@ -75,7 +113,17 @@ export function getLocationSushantLokHeadMeta(): PublicPageHeadMeta {
   }
 }
 
-const PRIVATE_EXACT = new Set(['/login', '/register', '/payment'])
+/** Paths that must not be indexed (auth, checkout, legal placeholders until final copy ships). */
+const PRIVATE_EXACT = new Set([
+  '/login',
+  '/register',
+  '/payment',
+  '/privacy',
+  '/terms',
+])
+
+export const PRIVACY_POLICY_PATH = '/privacy'
+export const TERMS_OF_SERVICE_PATH = '/terms'
 
 const PRIVATE_PREFIXES = ['/admin', '/member', '/trainer', '/gym'] as const
 

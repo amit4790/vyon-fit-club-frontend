@@ -6,6 +6,7 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { WebsiteLegalNotice } from '../../components/legal/WebsiteLegalNotice'
 import { ArrowLeft } from 'lucide-react'
 import { LandingNavbar } from '../Landing/components/Navbar'
 import { LandingFooter } from '../Landing/components/Footer'
@@ -289,6 +290,8 @@ export default function Registration() {
                   </p>
                 )}
               </div>
+
+              <WebsiteLegalNotice />
 
               {/* Continue Button */}
               <button

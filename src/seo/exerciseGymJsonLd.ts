@@ -7,6 +7,7 @@ import {
   BUSINESS_POSTAL_CODE,
   BUSINESS_REGION,
   BUSINESS_STREET_ADDRESS,
+  GOOGLE_MAPS_LISTING_URL,
   OPENING_HOURS_JSON_LD,
 } from '../data/businessInfo'
 import { SITE_URL } from './site'
@@ -27,5 +28,6 @@ export const GYM_JSON_LD = {
   },
   telephone: BUSINESS_PHONE_SCHEMA,
   email: BUSINESS_EMAIL,
+  hasMap: GOOGLE_MAPS_LISTING_URL,
   openingHoursSpecification: OPENING_HOURS_JSON_LD,
 } as const

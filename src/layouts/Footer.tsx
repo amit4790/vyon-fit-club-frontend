@@ -1,9 +1,10 @@
 /**
- * Footer Component
- * Standard footer for public layouts
+ * Footer for app shells (login/register flows using PublicLayout).
  */
 
 import React from 'react'
+import { Link } from 'react-router-dom'
+import { PRIVACY_POLICY_PATH, TERMS_OF_SERVICE_PATH } from '../seo/site'
 
 interface FooterProps {
   companyName?: string
@@ -17,97 +18,29 @@ export const Footer: React.FC<FooterProps> = ({
   return (
     <footer className="bg-bg-secondary border-t border-border-light mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Company */}
-          <div>
-            <h3 className="font-bold text-text-primary mb-4">{companyName}</h3>
-            <p className="body text-text-secondary text-sm">
-              Premium gym management system for fitness professionals.
-            </p>
-          </div>
-
-          {/* Product */}
-          <div>
-            <h4 className="font-semibold text-text-primary mb-4">Product</h4>
-            <ul className="space-y-2">
-              <li>
-                <a href="#" className="body text-text-secondary hover:text-primary transition-colors">
-                  Features
-                </a>
-              </li>
-              <li>
-                <a href="#" className="body text-text-secondary hover:text-primary transition-colors">
-                  Pricing
-                </a>
-              </li>
-              <li>
-                <a href="#" className="body text-text-secondary hover:text-primary transition-colors">
-                  Changelog
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h4 className="font-semibold text-text-primary mb-4">Company</h4>
-            <ul className="space-y-2">
-              <li>
-                <a href="#" className="body text-text-secondary hover:text-primary transition-colors">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="#" className="body text-text-secondary hover:text-primary transition-colors">
-                  Blog
-                </a>
-              </li>
-              <li>
-                <a href="#" className="body text-text-secondary hover:text-primary transition-colors">
-                  Careers
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h4 className="font-semibold text-text-primary mb-4">Legal</h4>
-            <ul className="space-y-2">
-              <li>
-                <a href="#" className="body text-text-secondary hover:text-primary transition-colors">
-                  Privacy
-                </a>
-              </li>
-              <li>
-                <a href="#" className="body text-text-secondary hover:text-primary transition-colors">
-                  Terms
-                </a>
-              </li>
-              <li>
-                <a href="#" className="body text-text-secondary hover:text-primary transition-colors">
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Bottom */}
-        <div className="border-t border-border-light pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="caption text-text-secondary">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+          <p className="caption text-text-secondary text-center sm:text-left">
             &copy; {year} {companyName}. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="caption text-text-secondary hover:text-text-primary transition-colors">
-              Twitter
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <a
+              href="https://www.vyonfitclub.com/"
+              className="caption text-text-secondary hover:text-primary transition-colors"
+            >
+              Website
             </a>
-            <a href="#" className="caption text-text-secondary hover:text-text-primary transition-colors">
-              LinkedIn
-            </a>
-            <a href="#" className="caption text-text-secondary hover:text-text-primary transition-colors">
-              GitHub
-            </a>
+            <Link
+              to={PRIVACY_POLICY_PATH}
+              className="caption text-text-secondary hover:text-primary transition-colors"
+            >
+              Privacy
+            </Link>
+            <Link
+              to={TERMS_OF_SERVICE_PATH}
+              className="caption text-text-secondary hover:text-primary transition-colors"
+            >
+              Terms
+            </Link>
           </div>
         </div>
       </div>
