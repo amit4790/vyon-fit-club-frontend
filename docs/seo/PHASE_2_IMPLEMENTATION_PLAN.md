@@ -23,15 +23,18 @@ Effort: **S** (≤1 day), **M** (2–4 days), **L** (1–2 weeks with content wa
 ### A1. Content correctness on existing homepage (P0, S)
 
 **Impact:** Trust, local consistency, avoids misleading FAQ/schema expansion  
-**Work:**
 
-- Owner provides authoritative hours → update Hero, Contact, FAQ, About (remove or correct “24/7” / “Ultimate 24/7” unless true)  
-- Align hero stats/testimonials strategy: label as illustrative **or** replace with GBP-linked review CTA **or** remove  
-- Fix footer dead links (Blog, Privacy, Terms) — real pages or remove  
-- Add working social URLs or remove icons  
+**Status (2026-12-04, PR #19):** Engineering consistency fixes are **implemented** on branch `seo/a1-trust-accuracy-audit`: hours/NAP centralized in `businessInfo.ts`, footer Memberships → `/memberships`, removed unused unverified testimonial/stat components, copy aligned with enquiry + pricing policy. See `docs/seo/A1_TRUST_ACCURACY_AUDIT.md`. **Authoritative opening hours** and other business claims (testimonials, stats, free-assessment offer, social URLs) **still require owner confirmation** — internal consistency is not proof of factual accuracy.
 
-**Dependencies:** Business confirmation (hours, 24/7, testimonials)  
-**Risks:** Low code risk; high reputational risk if skipped  
+**Remaining work:**
+
+- Owner provides authoritative hours → correct `businessInfo.ts` only if current published times are wrong  
+- Testimonials strategy: owner-approved quotes **or** GBP-linked review CTA only  
+- Confirm social profile URLs; add YouTube/WhatsApp when ready  
+- Optional: reconcile public contact email with off-site NAP  
+
+**Dependencies:** Business confirmation (hours, testimonials, offers)  
+**Risks:** Low code risk; high reputational risk if owner confirmation skipped  
 
 ### A2. Hyperlocal on-page enhancement on `/` (P1, S)
 
@@ -95,13 +98,15 @@ Effort: **S** (≤1 day), **M** (2–4 days), **L** (1–2 weeks with content wa
 ### A6. Structured data evolution (P2, S)
 
 **Impact:** Rich results eligibility (not guaranteed)  
+
+**Status:** `openingHoursSpecification` and `hasMap` are **already present** in `exerciseGymJsonLd.ts`, derived from `businessInfo.ts`. Future work is **verification and correction after owner confirms hours** (and map/listing URLs), not initial implementation.
+
 **Work:**
 
-- After hours confirmed: add `openingHoursSpecification` to JSON-LD  
-- After map live: consider `hasMap` URL to Google Maps  
+- After owner confirms hours: update `businessInfo.ts` only if values must change (JSON-LD follows automatically)  
 - **Never** add `AggregateRating` unless tied to verified third-party source  
 
-**Dependencies:** Owner hours; no GBP API integration  
+**Dependencies:** Owner-confirmed hours; no GBP API integration  
 
 ### A7. SEO hygiene automation (P3, S)
 
@@ -123,7 +128,14 @@ Effort: **S** (≤1 day), **M** (2–4 days), **L** (1–2 weeks with content wa
 | B6 | Testimonial policy | Homepage | Legal/owner |
 | B7 | Privacy Policy + Terms (minimal) | Footer URLs | Owner/legal |
 
-**Rule:** No prices on public site unless business explicitly reverses enquiry-only policy.
+**Approved public pricing policy (enquiry-led joining; not “no prices on the site”):**
+
+| Surface | Policy |
+|---------|--------|
+| **Homepage** (`/#memberships` section) | Membership cards show plan names and benefits **only** — **no prices**. Enquire + View membership → `/memberships`. |
+| **`/memberships`** | **Live** base prices, GST amount/percentage, and total payable from the **anonymous read-only public membership pricing API** (implemented and deployed on backend `main`; consumed by frontend PRs #16–#18). |
+| **Joining** | Enquiry-led and staff-managed in person. **No** public checkout, online payment, or self-service account creation on marketing URLs. |
+| **Staff / member app** | Existing login, registration (`/register` noindex), and admin flows unchanged. |
 
 ---
 
@@ -161,8 +173,8 @@ See **PHASE_2_SEO_AUDIT.md Appendix A**.
 
 ```
 Hours confirmation (B1)
-    → Fix homepage copy (A1)
-    → JSON-LD hours (A6)
+    → Correct businessInfo.ts if needed (A1)
+    → JSON-LD follows (A6 — already wired)
     → GBP update (C)
 
 Location copy (B5) + map embed (A2)
@@ -173,8 +185,8 @@ Prerender spike (A4)
     → Multi-page rollout (A3)
     → Sitemap growth
 
-Router /memberships fix (A3)
-    → Memberships content (B2)
+/memberships marketing URL (shipped, A3 partial)
+    → Ongoing memberships content (B2)
 ```
 
 ---
@@ -201,14 +213,14 @@ Router /memberships fix (A3)
 | A4 prerender spike | M | High crawl/snippet |
 | A3 full service URLs (3 pages) | M | Medium-high breadth |
 | A5 code-split | M | Medium performance |
-| A6 schema hours | S | Low–medium |
+| A6 schema hours (verify after owner) | S | Low–medium |
 
 ---
 
 ## Recommended implementation sequence
 
-1. **P0 — Owner workshop (no code):** hours, 24/7, classes schedule, testimonials, pickleball, public prices policy.  
-2. **A1 — Homepage truth fixes** (deploy quickly).  
+1. **P0 — Owner workshop (no code):** hours, classes schedule, testimonials, pickleball, free-assessment offer.  
+2. **A1 — Homepage truth fixes** — engineering pass done (PR #19); **merge after owner reviews audit**.  
 3. **A2 — Map embed + local copy on `/`.**  
 4. **A4 — Prerender spike on preview** ( `/` only ).  
 5. **A3 + B5 — `/location/sushant-lok`** first new URL (highest local ROI).  
@@ -225,7 +237,7 @@ Router /memberships fix (A3)
 - Public trainer roster without verified bios  
 - Paid rank trackers / AI content farms  
 - Cloudflare/WAF changes affecting ADMS  
-- Backend membership API exposure for public pricing  
+- Expanding public membership API beyond anonymous read-only plan pricing (already deployed)  
 - Review schema from on-page testimonials  
 
 ---

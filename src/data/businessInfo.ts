@@ -1,7 +1,8 @@
 /**
- * Verified public business information for Vyon Fit Club (website + JSON-LD).
+ * Central published business information for Vyon Fit Club (website + JSON-LD).
  *
- * Single source of truth for NAP, hours, maps, and contact links.
+ * Single source of truth for NAP, hours, maps, and contact links in code.
+ * Factual accuracy (especially opening hours) awaits owner confirmation — update here only when confirmed.
  * Landing UI (Hero, Contact, FAQ, location page) must import hours from here — do not hard-code.
  */
 
@@ -24,7 +25,7 @@ export const BUSINESS_ADDRESS_LINES = [
   'Haryana, India',
 ] as const
 
-/** Street + locality fields for schema (verified). */
+/** Street + locality fields for schema (same published address as UI). */
 export const BUSINESS_STREET_ADDRESS =
   'Sri Ram Complex, 2nd Floor, Sushant Lok Phase 1, Sector 43'
 
@@ -33,7 +34,7 @@ export const BUSINESS_POSTAL_CODE = '122009'
 export const BUSINESS_REGION = 'Haryana'
 export const BUSINESS_COUNTRY = 'IN'
 
-/** Official operating hours (not 24-hour operation). */
+/** Published operating hours for UI and JSON-LD (not 24-hour operation; owner confirmation pending). */
 export const BUSINESS_HOURS_WEEKDAY = {
   opens: '06:00',
   closes: '23:59',
@@ -64,7 +65,7 @@ export const GOOGLE_MAPS_LISTING_URL = 'https://maps.app.goo.gl/tbUXkmfAFWJYzJYG
 
 /**
  * Directions action URL (opens Google Maps in directions mode).
- * Destination matches the owner embed place (`Vyon Fit Club`, same verified address).
+ * Destination matches the owner embed place (`Vyon Fit Club`, same published address).
  * The short listing URL opens the place page only, not directions.
  */
 const GOOGLE_MAPS_DIRECTIONS_DESTINATION = `${BUSINESS_NAME}, ${BUSINESS_ADDRESS_LINES.join(', ')}`

@@ -10,10 +10,17 @@ Keyword clusters below are **search-intent candidates only** (no volume or ranki
 
 ## Current indexable footprint
 
-| URL | Index? | Role |
-|-----|--------|------|
-| `https://www.vyonfitclub.com/` | Yes | Entire marketing story + enquiry |
-| All other routed URLs | No or redirect | App, auth, payment, hash-only sections |
+| URL | Index? | Role | Status |
+|-----|--------|------|--------|
+| `https://www.vyonfitclub.com/` | Yes | Homepage: sections, enquiry, no prices on membership cards | **Shipped** |
+| `https://www.vyonfitclub.com/memberships` | Yes | Membership marketing: tier copy, **live API pricing** (base, GST, total), enquiry CTAs | **Shipped** (indexable marketing URL) |
+| `https://www.vyonfitclub.com/location/sushant-lok` | Yes | Hyperlocal NAP, hours, map, directions | **Shipped** (indexable marketing URL) |
+| `/#about`, `/#memberships`, etc. | N/A (fragments) | Same document as `/`; not separate canonical URLs | — |
+| `/login`, `/register`, `/payment`, `/admin/*`, … | No | App, auth, staff flows | `noindex` / non-marketing |
+
+Listed in `public/sitemap.xml`: `/`, `/memberships`, `/location/sushant-lok`.
+
+**Future candidate URLs** (not shipped): `/personal-training`, `/group-training` — only after verified content and confirmed offerings.
 
 ---
 
@@ -38,15 +45,13 @@ Keyword clusters below are **search-intent candidates only** (no volume or ranki
 | Dimension | Assessment |
 |-----------|------------|
 | **Search intent** | “Gym membership Gurugram”, “membership plans Sushant Lok” |
-| **User value** | High **if** dedicated page explains tiers, who each plan is for, how to join (enquire), FAQs — **without** public prices unless business chooses |
-| **Original content required** | 300–600+ words unique to memberships: comparison table (benefits not prices), join process, FAQ snippet, CTA — **not** a copy-paste of homepage cards only |
-| **Reusable content** | `LANDING_MEMBERSHIP_PLANS`, `MembershipPlans` component |
-| **Metadata** | Unique title/description/canonical; add to sitemap when live |
-| **Internal linking** | From homepage nav (real URL), footer, service pages → memberships |
-| **Index?** | **Later** — after (1) content expansion, (2) **routing migration** so `/memberships` is not only `Navigate` to hash (today: public redirect; legacy `pages/Memberships` is admin-priced flow — **must not break**) |
-| **Risk** | Colliding with `Navigate to="/#memberships"` and `Registration → /memberships`; needs explicit router plan |
-
-**Recommendation:** **Indexable later** as marketing URL; keep onboarding `/register` + admin catalog **noindex** and separate paths (e.g. `/join` or retain register only).
+| **User value** | Dedicated page: tier benefits, enquiry journey, FAQs; **live** base price, GST, and total payable from public read-only API; joining remains staff-managed (no checkout) |
+| **Original content required** | Ongoing owner/marketing copy expansion beyond baseline; homepage cards remain **without** prices |
+| **Reusable content** | `LANDING_MEMBERSHIP_PLANS`, `MembershipPlanCards`, `MembershipsMarketing`, `membershipsMarketingCopy` |
+| **Metadata** | Per-route title/description/canonical in `site.ts` / `RouteSeo` |
+| **Internal linking** | Navbar, footer → `/memberships`; homepage “View membership” |
+| **Index?** | **Yes — shipped** (indexable marketing URL in sitemap; prerendered HTML) |
+| **Risk** | Do not conflate with legacy admin `pages/Memberships` catalog or `/register` onboarding |
 
 ---
 
@@ -60,7 +65,7 @@ Keyword clusters below are **search-intent candidates only** (no volume or ranki
 | **Reusable content** | `PersonalTraining` section (note: currently under `id="trainers"`) |
 | **Metadata** | Service-focused title + description + canonical |
 | **Internal linking** | Homepage, `/memberships`, location page |
-| **Index?** | **Later** — substantive page + prerender spike |
+| **Index?** | **Future candidate** — substantive page + verified PT offer; not shipped |
 
 ---
 
@@ -74,7 +79,7 @@ Keyword clusters below are **search-intent candidates only** (no volume or ranki
 | **Reusable content** | `GroupTraining` section |
 | **Metadata** | Class-focused |
 | **Internal linking** | Memberships, homepage |
-| **Index?** | **Later** — confirm real class timetable with owner first |
+| **Index?** | **Future candidate** — confirm real class timetable with owner first; not shipped |
 
 **Note:** Prefer slug `/group-training` for consistency with `#group-training` unless marketing prefers “classes” for search language.
 
@@ -114,7 +119,7 @@ Keyword clusters below are **search-intent candidates only** (no volume or ranki
 | **Reusable content** | `Contact` NAP |
 | **Metadata** | Hyperlocal title |
 | **Internal linking** | Prominent from homepage + footer |
-| **Index?** | **High priority later** — after map embed + hours confirmation |
+| **Index?** | **Yes — shipped** (indexable URL in sitemap; map embed + NAP; hours from `businessInfo.ts` — owner should still confirm accuracy) |
 
 ---
 
@@ -156,12 +161,8 @@ Before any new page ships:
 
 ---
 
-## Sitemap evolution (future)
+## Sitemap evolution
 
-When indexable pages go live, extend `public/sitemap.xml` (or build-time generator) with:
+**Current (shipped):** `public/sitemap.xml` lists `/`, `/memberships`, `/location/sushant-lok`.
 
-1. `/`  
-2. Approved marketing URLs only  
-3. Optional `lastmod` from deploy date (manual or CI)
-
-Do not add URLs before unique canonical content and prerender/metadata strategy exist.
+**Future:** Add only approved marketing URLs (e.g. `/personal-training`, `/group-training`) after unique canonical content, prerender, and metadata exist. Optional `lastmod` from deploy date (manual or CI).

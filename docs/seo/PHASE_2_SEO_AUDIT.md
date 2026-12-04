@@ -1,5 +1,7 @@
 # Phase 2 — Vyon Fit Club SEO Audit
 
+> **Historical baseline (2026-11-29).** Route, membership, and sitemap findings below reflect `main` at Phase 1 merge. Later implementation superseded parts of this document — for example indexable `/memberships` and `/location/sushant-lok`, live public membership pricing on `/memberships`, prerender for those URLs, and centralized `businessInfo.ts` hours/NAP. Use `PHASE_2_KEYWORD_AND_PAGE_MAP.md`, `PHASE_2_IMPLEMENTATION_PLAN.md`, and `A1_TRUST_ACCURACY_AUDIT.md` for current status; keep this file for dated audit context.
+
 **Date:** 2026-11-29  
 **Site:** https://www.vyonfitclub.com/  
 **Codebase reference:** `main` @ merge `6f8b12fa0f1fa91c8ae2f70f4f6d2917eb01b03e` (PR #3)  

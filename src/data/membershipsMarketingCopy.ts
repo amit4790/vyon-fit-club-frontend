@@ -1,5 +1,6 @@
 /**
- * Copy for the public /memberships marketing page (enquiry-only, no pricing).
+ * Copy for the public /memberships marketing page: enquiry-led joining with live
+ * plan pricing (base, GST, total) loaded elsewhere — no online checkout.
  */
 
 import { BUSINESS_HOURS_FAQ_ANSWER } from './businessInfo'
