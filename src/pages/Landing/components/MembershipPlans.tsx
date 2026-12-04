@@ -20,6 +20,7 @@ export const MembershipPlans: React.FC = () => {
           headingId="homepage-membership-plans-heading"
           sectionSubtitle="Compare benefits and choose the level of guidance that fits your goals. Our team will share current offers when you enquire."
           showEnquire={showEnquire}
+          showViewMembership
           onEnquire={(interest) =>
             openEnquiry({
               intent: 'membership',

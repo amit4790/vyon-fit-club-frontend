@@ -1,4 +1,5 @@
 import { httpClient } from '../api/http-client'
+import type { PublicMembershipPlansResponse } from '../types/publicMembershipPlans'
 
 export type EnquiryIntent = 'membership' | 'personal_training'
 
@@ -16,6 +17,9 @@ export interface WebsiteEnquiryResponse {
 }
 
 export const publicService = {
+  getMembershipPlans: () =>
+    httpClient.get<PublicMembershipPlansResponse>('/public/membership-plans'),
+
   submitEnquiry: (payload: WebsiteEnquiryPayload) =>
     httpClient.post<WebsiteEnquiryResponse>('/public/enquiries', payload),
 }
