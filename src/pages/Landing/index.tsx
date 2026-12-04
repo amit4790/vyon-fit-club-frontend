@@ -3,9 +3,8 @@
  * Main landing page component that combines all sections
  */
 
-import React, { useEffect } from 'react'
+import React from 'react'
 import { EnquiryModalProvider } from '../../contexts/EnquiryModalContext'
-import { scrollToSection } from '../../utils/scrollToSection'
 import { LandingNavbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
@@ -21,12 +20,6 @@ import { LandingFooter } from './components/Footer'
 import { GymJsonLd } from '../../seo/GymJsonLd'
 
 const Landing: React.FC = () => {
-  useEffect(() => {
-    if (window.location.hash === '#memberships') {
-      window.requestAnimationFrame(() => scrollToSection('memberships'))
-    }
-  }, [])
-
   return (
     <EnquiryModalProvider>
     <div className="w-full bg-bg-primary overflow-hidden">
