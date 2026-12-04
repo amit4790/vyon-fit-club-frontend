@@ -169,7 +169,7 @@ export const LandingFooter: React.FC = () => {
               to={TERMS_OF_SERVICE_PATH}
               className="hover:text-neutral-300 transition-colors text-neutral-500"
             >
-              Terms of Service
+              Website Terms of Use
             </Link>
             <button
               type="button"

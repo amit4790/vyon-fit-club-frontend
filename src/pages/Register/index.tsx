@@ -3,8 +3,9 @@
  * User registration with selected membership plan
  */
 
-import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { PRIVACY_POLICY_PATH, TERMS_OF_SERVICE_PATH } from '../../seo/site'
+import React from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { WebsiteLegalAcknowledgement } from '../../components/legal/WebsiteLegalAcknowledgement'
 import { ArrowLeft } from 'lucide-react'
 import { LandingNavbar } from '../Landing/components/Navbar'
 import { LandingFooter } from '../Landing/components/Footer'
@@ -33,6 +34,14 @@ export default function Register() {
   const location = useLocation()
   const state = location.state as LocationState | null
   const selectedPlan = state?.selectedPlan
+  const [websiteLegalRead, setWebsiteLegalRead] = React.useState(false)
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault()
+    if (!websiteLegalRead) {
+      return
+    }
+  }
 
   return (
     <div className="w-full bg-bg-primary">
@@ -65,7 +74,7 @@ export default function Register() {
             {/* Registration Form */}
             <div className="lg:col-span-2 lg:max-w-2xl">
               <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 border border-border-light">
-                <form className="space-y-5">
+                <form className="space-y-5" onSubmit={handleSubmit}>
                   {/* Name Field */}
                   <div>
                     <label className="block text-text-primary font-medium mb-2">
@@ -126,28 +135,17 @@ export default function Register() {
                     />
                   </div>
 
-                  {/* Terms Checkbox */}
-                  <div className="flex items-start gap-3">
-                    <input
-                      type="checkbox"
-                      id="terms"
-                      className="mt-1 w-4 h-4 accent-primary"
-                    />
-                    <label htmlFor="terms" className="text-text-secondary text-sm">
-                      I agree to the{' '}
-                      <Link to={TERMS_OF_SERVICE_PATH} className="text-primary hover:underline">
-                        Terms of Service
-                      </Link>{' '}
-                      and{' '}
-                      <Link to={PRIVACY_POLICY_PATH} className="text-primary hover:underline">
-                        Privacy Policy
-                      </Link>
-                    </label>
-                  </div>
+                  <WebsiteLegalAcknowledgement
+                    checkboxId="register-website-legal-ack"
+                    required
+                    checked={websiteLegalRead}
+                    onCheckedChange={setWebsiteLegalRead}
+                  />
 
                   {/* Submit Button */}
                   <button
                     type="submit"
+                    disabled={!websiteLegalRead}
                     className="w-full h-11 px-4 bg-gradient-to-r from-primary to-accent text-text-secondary font-semibold rounded-lg hover:shadow-lg hover:-translate-y-1 transition-all duration-300 uppercase tracking-wide"
                   >
                     Create Account

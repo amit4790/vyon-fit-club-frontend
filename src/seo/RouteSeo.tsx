@@ -4,12 +4,14 @@ import {
   applyHomeDocumentMeta,
   applyLocationSushantLokDocumentMeta,
   applyNoIndexDocumentMeta,
+  applyMembershipPolicyOutlineDocumentMeta,
   applyPrivacyPolicyDocumentMeta,
   applyTermsOfServiceDocumentMeta,
 } from './documentMeta'
 import {
   isPrivateAppRoute,
   LOCATION_SUSHANT_LOK_PATH,
+  MEMBERSHIP_POLICY_OUTLINE_PATH,
   PRIVACY_POLICY_PATH,
   TERMS_OF_SERVICE_PATH,
 } from './site'
@@ -26,6 +28,8 @@ export function RouteSeo() {
       applyPrivacyPolicyDocumentMeta()
     } else if (pathname === TERMS_OF_SERVICE_PATH) {
       applyTermsOfServiceDocumentMeta()
+    } else if (pathname === MEMBERSHIP_POLICY_OUTLINE_PATH) {
+      applyMembershipPolicyOutlineDocumentMeta()
     } else if (isPrivateAppRoute(pathname)) {
       applyNoIndexDocumentMeta()
     } else if (pathname === LOCATION_SUSHANT_LOK_PATH) {

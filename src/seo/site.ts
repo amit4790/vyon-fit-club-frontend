@@ -87,7 +87,14 @@ export function getPrivacyPolicyHeadMeta(): PublicPageHeadMeta {
 }
 
 export function getTermsOfServiceHeadMeta(): PublicPageHeadMeta {
-  return getLegalPlaceholderPageHeadMeta('Terms of Service', TERMS_OF_SERVICE_PATH)
+  return getLegalPlaceholderPageHeadMeta('Website Terms of Use', TERMS_OF_SERVICE_PATH)
+}
+
+export function getMembershipPolicyOutlineHeadMeta(): PublicPageHeadMeta {
+  return getLegalPlaceholderPageHeadMeta(
+    'Membership policy outline (draft)',
+    MEMBERSHIP_POLICY_OUTLINE_PATH,
+  )
 }
 
 export function getLocationSushantLokHeadMeta(): PublicPageHeadMeta {
@@ -120,10 +127,12 @@ const PRIVATE_EXACT = new Set([
   '/payment',
   '/privacy',
   '/terms',
+  '/legal/membership-policy-outline',
 ])
 
 export const PRIVACY_POLICY_PATH = '/privacy'
 export const TERMS_OF_SERVICE_PATH = '/terms'
+export const MEMBERSHIP_POLICY_OUTLINE_PATH = '/legal/membership-policy-outline'
 
 const PRIVATE_PREFIXES = ['/admin', '/member', '/trainer', '/gym'] as const
 
