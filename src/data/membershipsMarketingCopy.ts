@@ -1,5 +1,6 @@
 /**
- * Copy for the public /memberships marketing page (enquiry-only, no pricing).
+ * Copy for the public /memberships marketing page: enquiry-led joining with live
+ * plan pricing (base, GST, total) loaded elsewhere — no online checkout.
  */
 
 import { BUSINESS_HOURS_FAQ_ANSWER } from './businessInfo'
@@ -13,7 +14,7 @@ export const MEMBERSHIPS_PAGE_FAQS: { question: string; answer: string }[] = [
   {
     question: 'Do you show membership prices on the website?',
     answer:
-      'We describe plan benefits here so you can compare tiers. Current offers and fees are shared by our team when you enquire, so you receive accurate information for your situation.',
+      'The homepage compares plan benefits without listing prices. On this page we show current base price, GST, and total payable from our live plan data so you can review fees before you enquire. Joining is still completed with our team in person — there is no online checkout on this site.',
   },
   {
     question: 'Do you offer trial sessions?',

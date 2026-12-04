@@ -18,7 +18,7 @@ export const MembershipPlans: React.FC = () => {
         <MembershipPlanCards
           showSectionHeader
           headingId="homepage-membership-plans-heading"
-          sectionSubtitle="Compare benefits and choose the level of guidance that fits your goals. Our team will share current offers when you enquire."
+          sectionSubtitle="Compare benefits and choose the level of guidance that fits your goals. Current plan pricing is on our memberships page; enquire anytime for help choosing a tier."
           showEnquire={showEnquire}
           showViewMembership
           onEnquire={(interest) =>
