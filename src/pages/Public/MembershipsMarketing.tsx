@@ -6,7 +6,7 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, MapPin, Phone, Mail } from 'lucide-react'
 import { EnquiryModalProvider, useEnquiryModal } from '../../contexts/EnquiryModalContext'
-import { MembershipPlanCards } from '../../components/membership/MembershipPlanCards'
+import { MembershipPricedPlanSection } from '../../components/membership/MembershipPricedPlanSection'
 import { LANDING_MEMBERSHIP_PLANS } from '../../data/landingMembershipPlans'
 import {
   MEMBERSHIP_ENQUIRY_STEPS,
@@ -70,7 +70,7 @@ function MembershipsMarketingContent() {
   const openMembershipEnquiry = (planInterest?: string) => {
     openEnquiry({
       intent: 'membership',
-      planInterest,
+      planInterest: planInterest && planInterest !== 'membership' ? planInterest : undefined,
     })
   }
 
@@ -116,12 +116,11 @@ function MembershipsMarketingContent() {
           aria-labelledby="membership-plans-heading"
         >
           <div className="landing-container">
-            <MembershipPlanCards
-              showSectionHeader
+            <MembershipPricedPlanSection
               headingId="membership-plans-heading"
-              sectionSubtitle="Compare benefits below. Our team shares current offers and next steps when you enquire."
+              sectionSubtitle="Prices shown include applicable tax. Select a duration to compare tiers — our team confirms details when you enquire."
               showEnquire={showEnquire}
-              onEnquire={(interest) => openMembershipEnquiry(interest)}
+              onEnquire={(planInterest) => openMembershipEnquiry(planInterest)}
             />
           </div>
         </section>

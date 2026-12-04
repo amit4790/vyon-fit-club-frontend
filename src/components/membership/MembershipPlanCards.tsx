@@ -3,7 +3,9 @@
  */
 
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { LANDING_MEMBERSHIP_PLANS, type MembershipTierInterest } from '../../data/landingMembershipPlans'
+import { MEMBERSHIPS_MARKETING_PATH } from '../../seo/site'
 
 export type MembershipPlanEnquireHandler = (interest: MembershipTierInterest, planName: string) => void
 
@@ -13,6 +15,7 @@ interface PlanCardProps {
   features: string[]
   highlighted?: boolean
   showEnquire: boolean
+  showViewMembership: boolean
   onEnquire: () => void
 }
 
@@ -22,6 +25,7 @@ const PlanCard: React.FC<PlanCardProps> = ({
   features,
   highlighted = false,
   showEnquire,
+  showViewMembership,
   onEnquire,
 }) => (
   <div
@@ -50,21 +54,32 @@ const PlanCard: React.FC<PlanCardProps> = ({
       </ul>
     </div>
 
-    {showEnquire ? (
-      <button
-        type="button"
-        onClick={onEnquire}
-        className={`w-full btn ${highlighted ? 'btn-primary' : 'btn-secondary'}`}
-      >
-        Enquire now
-      </button>
-    ) : null}
+    <div className="flex flex-col gap-3">
+      {showEnquire ? (
+        <button
+          type="button"
+          onClick={onEnquire}
+          className={`w-full btn ${highlighted ? 'btn-primary' : 'btn-secondary'}`}
+        >
+          Enquire now
+        </button>
+      ) : null}
+      {showViewMembership ? (
+        <Link
+          to={MEMBERSHIPS_MARKETING_PATH}
+          className={`w-full btn text-center ${highlighted ? 'btn-secondary' : 'btn-secondary'}`}
+        >
+          View membership
+        </Link>
+      ) : null}
+    </div>
   </div>
 )
 
 interface MembershipPlanCardsProps {
   showEnquire: boolean
   onEnquire: MembershipPlanEnquireHandler
+  showViewMembership?: boolean
   /** Optional section heading ids for SEO/accessibility */
   headingId?: string
   showSectionHeader?: boolean
@@ -74,6 +89,7 @@ interface MembershipPlanCardsProps {
 export const MembershipPlanCards: React.FC<MembershipPlanCardsProps> = ({
   showEnquire,
   onEnquire,
+  showViewMembership = false,
   headingId,
   showSectionHeader = false,
   sectionSubtitle,
@@ -102,6 +118,7 @@ export const MembershipPlanCards: React.FC<MembershipPlanCardsProps> = ({
           features={plan.features}
           highlighted={plan.highlighted}
           showEnquire={showEnquire}
+          showViewMembership={showViewMembership}
           onEnquire={() => onEnquire(plan.interest, plan.name)}
         />
       ))}

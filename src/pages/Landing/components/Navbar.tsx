@@ -7,6 +7,8 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { navigateToHomeSection } from '../../../utils/homeSectionNavigation'
+import { useEnquiryModalOptional } from '../../../contexts/EnquiryModalContext'
+import { MEMBERSHIPS_MARKETING_PATH } from '../../../seo/site'
 import { Menu, X } from 'lucide-react'
 import { AuthService } from '../../../api/api'
 import vyonLogo from '../../../assets/images/logo/vyon-logo-nav.webp'
@@ -16,6 +18,7 @@ export const LandingNavbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
+  const enquiryModal = useEnquiryModalOptional()
   const isAuthenticated = AuthService.isAuthenticated()
 
   useEffect(() => {
@@ -29,7 +32,20 @@ export const LandingNavbar: React.FC = () => {
 
   const handleNavClick = (target: string) => {
     setIsMobileMenuOpen(false)
+    if (target.startsWith('/')) {
+      navigate(target)
+      return
+    }
     navigateToHomeSection(navigate, location.pathname, target)
+  }
+
+  const handleEnquireNow = () => {
+    setIsMobileMenuOpen(false)
+    if (enquiryModal) {
+      enquiryModal.openEnquiry({ intent: 'membership' })
+      return
+    }
+    navigate('/register')
   }
 
   const getAuthenticatedHomePath = () => {
@@ -56,7 +72,7 @@ export const LandingNavbar: React.FC = () => {
   const menuItems = [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
-    { label: 'Memberships', href: '#memberships' },
+    { label: 'Memberships', href: MEMBERSHIPS_MARKETING_PATH },
     { label: 'Trainers', href: '#trainers' },
     { label: 'Gallery', href: '#gallery' },
     { label: 'Contact', href: '#contact' },
@@ -122,7 +138,8 @@ export const LandingNavbar: React.FC = () => {
             ) : (
               <>
                 <button
-                  onClick={() => handleNavClick('#memberships')}
+                  type="button"
+                  onClick={handleEnquireNow}
                   className="px-6 py-2 bg-primary hover:bg-accent text-text-secondary rounded transition-all duration-300 font-semibold text-sm uppercase tracking-wide shadow-lg hover:shadow-xl hover:-translate-y-0.5"
                 >
                   Enquire now
@@ -178,7 +195,8 @@ export const LandingNavbar: React.FC = () => {
                 ) : (
                   <>
                     <button
-                      onClick={() => handleNavClick('#memberships')}
+                      type="button"
+                      onClick={handleEnquireNow}
                       className="flex-1 px-4 py-3 bg-primary hover:bg-accent text-text-secondary rounded transition-all duration-300 font-semibold text-sm uppercase tracking-wide"
                     >
                       Enquire now

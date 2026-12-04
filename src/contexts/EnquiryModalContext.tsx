@@ -55,3 +55,8 @@ export function useEnquiryModal(): EnquiryModalContextValue {
   }
   return ctx
 }
+
+/** Returns null when navbar/marketing chrome renders outside EnquiryModalProvider (e.g. legal). */
+export function useEnquiryModalOptional(): EnquiryModalContextValue | null {
+  return useContext(EnquiryModalContext)
+}

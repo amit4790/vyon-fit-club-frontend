@@ -4,6 +4,7 @@
 
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { EnquiryModalProvider } from '../../contexts/EnquiryModalContext'
 import { LandingNavbar } from '../Landing/components/Navbar'
 import { LandingFooter } from '../Landing/components/Footer'
 import { BUSINESS_EMAIL, BUSINESS_EMAIL_MAILTO } from '../../data/businessInfo'
@@ -25,6 +26,7 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
   children,
   toc,
 }) => (
+  <EnquiryModalProvider>
   <div className="min-h-screen bg-bg-primary text-white">
     <LandingNavbar />
     <main className="pt-24 pb-16">
@@ -85,4 +87,5 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
     </main>
     <LandingFooter />
   </div>
+  </EnquiryModalProvider>
 )
