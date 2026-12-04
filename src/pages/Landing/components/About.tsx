@@ -28,7 +28,7 @@ export const About: React.FC = () => {
             OUR FACILITY
           </h2>
           <p className="landing-subtitle text-neutral-400 max-w-3xl">
-            Experience a world-class fitness environment designed for champions.
+            Premium gym and training club in Sushant Lok Phase 1, Sector 43, Gurugram.
           </p>
         </div>
 
@@ -41,7 +41,7 @@ export const About: React.FC = () => {
               src={facilityOverview720}
               srcSet={`${facilityOverview720} 720w, ${facilityOverview1280} 1280w`}
               sizes={LANDING_HALF_COLUMN_SIZES}
-              alt="Facility Overview"
+              alt="Vyon Fit Club gym floor and equipment in Sushant Lok, Gurugram"
               width={1672}
               height={941}
               loading="lazy"
@@ -57,9 +57,9 @@ export const About: React.FC = () => {
               Premium Fitness Experience
             </h3>
             <p className="body text-neutral-400 mb-7 leading-relaxed">
-              At VYON FIT CLUB, we believe exceptional fitness begins with exceptional
-              facilities. Our state-of-the-art gym combines cutting-edge equipment
-              with a welcoming, professional atmosphere.
+              Vyon Fit Club is a premium fitness club in Sushant Lok Phase 1, Sector 43, Gurugram.
+              Our gym combines modern strength and cardio equipment with approachable coaching for
+              members training on site at Sri Ram Complex.
             </p>
 
             {/* Features Grid */}

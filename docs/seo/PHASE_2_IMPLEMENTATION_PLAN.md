@@ -39,14 +39,15 @@ Effort: **S** (≤1 day), **M** (2–4 days), **L** (1–2 weeks with content wa
 ### A2. Hyperlocal on-page enhancement on `/` (P1, S)
 
 **Impact:** Better relevance for Sector 43 / Sushant Lok queries without new URLs  
-**Work:**
 
-- Visible or sr-only H1 refinement including locality (per brand choice)  
-- First paragraph in About/Contact with natural local terms  
-- Improve map: embed Google Maps iframe (no API key needed for basic embed) using verified address  
-- Strengthen image `alt` with gym name + locality where natural  
+**Status (2026-12-04, branch `seo/a2-local-contact-footer-reviews`):**
 
-**Dependencies:** Map embed policy, hours in Contact  
+- **Done:** Footer redesign (brand + hours + contact from `businessInfo.ts`); shared map presentation (`VyonGoogleMapEmbed`) on Contact and `/location/sushant-lok`; About/training image alts and About locality copy; Google Reviews UI with viewport-triggered fetch (no fabricated data).
+- **Indexable footprint unchanged:** `/`, `/memberships`, `/location/sushant-lok` only.
+- **Google reviews — not validated live** unless backend Places credentials are set and tested against a real API response. Frontend/backend contract: `GET /api/public/google-reviews`. Render env: `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACES_PLACE_ID` (optional `GOOGLE_PLACES_REQUEST_TIMEOUT_SECONDS`). Requires Google Cloud Places API (New) enabled on owner project; no billing/project changes in this engineering task.
+
+**Remaining (optional):** Further homepage copy polish; owner-confirmed hours still pending in `businessInfo.ts`.
+
 **GSC:** Monitor impressions queries after 4–8 weeks  
 
 ### A3. Public page architecture + router migration (P1, M)

@@ -20,6 +20,8 @@ Keyword clusters below are **search-intent candidates only** (no volume or ranki
 
 Listed in `public/sitemap.xml`: `/`, `/memberships`, `/location/sushant-lok`.
 
+**A2 (in progress on `seo/a2-local-contact-footer-reviews`):** Footer hours/contact from `businessInfo.ts`; shared map + Google Reviews on Contact and location page. No new indexable URLs.
+
 **Future candidate URLs** (not shipped): `/personal-training`, `/group-training` — only after verified content and confirmed offerings.
 
 ---
