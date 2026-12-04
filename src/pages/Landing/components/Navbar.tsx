@@ -6,6 +6,7 @@
 
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { navigateToHomeSection } from '../../../utils/homeSectionNavigation'
 import { Menu, X } from 'lucide-react'
 import { AuthService } from '../../../api/api'
 import vyonLogo from '../../../assets/images/logo/vyon-logo-nav.webp'
@@ -28,16 +29,7 @@ export const LandingNavbar: React.FC = () => {
 
   const handleNavClick = (target: string) => {
     setIsMobileMenuOpen(false)
-    if (target.startsWith('#')) {
-      if (location.pathname !== '/') {
-        navigate(`/${target}`)
-        return
-      }
-      const element = document.getElementById(target.slice(1))
-      element?.scrollIntoView({ behavior: 'smooth' })
-    } else {
-      navigate(target)
-    }
+    navigateToHomeSection(navigate, location.pathname, target)
   }
 
   const getAuthenticatedHomePath = () => {

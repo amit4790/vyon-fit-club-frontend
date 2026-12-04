@@ -5,7 +5,7 @@
 
 import React from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { scrollToSection } from '../../../utils/scrollToSection'
+import { navigateToHomeSection } from '../../../utils/homeSectionNavigation'
 import { Facebook, Instagram, MessageCircle, Youtube, type LucideIcon } from 'lucide-react'
 import vyonLogo from '../../../assets/images/logo/vyon-logo-footer.webp'
 import { getActivePublicSocialLinks, type PublicSocialLink } from '../../../data/socialLinks'
@@ -29,16 +29,7 @@ export const LandingFooter: React.FC = () => {
   const activeSocial = getActivePublicSocialLinks()
 
   const handleNavClick = (target: string) => {
-    if (target.startsWith('#')) {
-      const sectionId = target.slice(1)
-      if (pathname === '/') {
-        scrollToSection(sectionId)
-        return
-      }
-      navigate({ pathname: '/', hash: sectionId })
-      return
-    }
-    navigate(target)
+    navigateToHomeSection(navigate, pathname, target)
   }
 
   const quickLinks: FooterNavItem[] = [
