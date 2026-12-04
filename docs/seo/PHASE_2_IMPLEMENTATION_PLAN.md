@@ -139,8 +139,8 @@ Effort: **S** (≤1 day), **M** (2–4 days), **L** (1–2 weeks with content wa
 | **Joining** | Enquiry-led and **staff-managed** in person. **No** public checkout, online payment, visitor self-registration, or self-service member account creation. |
 | **`/register`** | **Legacy, noindex** compatibility route. Stays non-indexed. Must **not** be treated or documented as a public sign-up path. **No** public `/join` registration journey is planned. |
 | **`/login`** | **Existing member login** for members who receive credentials from Vyon staff. Not a public registration entry point. Stays **noindex**. |
-| **`/payment`** | Staff/member funnel — not public checkout. Stays **noindex**. |
-| **Staff** | Handle membership onboarding; create accounts for **existing active, paying members** when required; issue login credentials to eligible members. |
+| **`/payment`** | **Legacy, noindex** public compatibility route that displays the **enquiry-only** page. Does **not** provide online payment, checkout, or member payment functionality. Stays **noindex**. |
+| **Staff** | Handle membership onboarding; create accounts for **existing active, paying members** when required; issue login credentials to eligible members. **Payment operations** are handled through existing **authenticated admin** workflows — not through the public `/payment` route. |
 | **Staff / member app** | Authorised staff and issued members use existing admin/member/trainer flows unchanged. |
 
 **Public visitors can:** browse plans, view live prices on `/memberships`, submit enquiries. **Public visitors cannot:** register themselves, create member accounts, or pay online.

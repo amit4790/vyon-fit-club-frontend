@@ -82,7 +82,7 @@ Use these labels in the inventory below. **Internal consistency is not proof of 
 | A1-M04 | Pricing implementation | Base + GST + total on `/memberships` | `MembershipPricedPlanSection.tsx` | INDEPENDENTLY VERIFIED (product policy) | Live public API pricing; unchanged in A1 | None | No |
 | A1-K01 | Marketing | “world-class”, “champions”, “YOUR STRONGEST SELF…” | About, CTABanner, etc. | UNVERIFIED (subjective) | Generic marketing, not factual counts | Optional owner tone review | No |
 | A1-K02 | Offer | “Book a free assessment” | `CTABanner.tsx`, enquiry modal | AWAITING OWNER CONFIRMATION | No policy doc in repo | Confirm free assessment is offered | No |
-| A1-K03 | Enquiry / accounts | No public checkout, online payment, visitor self-registration, or self-service member account creation on marketing URLs | Routes + copy + `verify-no-public-onboarding` | INDEPENDENTLY VERIFIED (product policy) | Visitors: browse plans, view `/memberships` prices, enquire only. Staff: onboarding and staff-created accounts; `/register` legacy noindex only; `/login` for issued members | Preserve | No |
+| A1-K03 | Enquiry / accounts | No public checkout, online payment, visitor self-registration, or self-service member account creation on marketing URLs | Routes + copy + `verify-no-public-onboarding` | INDEPENDENTLY VERIFIED (product policy) | Visitors: browse plans, view `/memberships` prices, enquire only. `/payment` and `/register`: legacy noindex enquiry-only compatibility — not payment or sign-up. Staff: onboarding, staff-created accounts, payments in admin app | Preserve | No |
 
 ---
 
@@ -141,10 +141,11 @@ Aligned with `PHASE_2_IMPLEMENTATION_PLAN.md` — **not** independently verified
 | Audience | Allowed |
 |----------|---------|
 | **Public visitors** | Browse plans; view live prices on `/memberships`; submit membership enquiries |
-| **Public visitors** | **Cannot** register themselves, create member accounts, or complete online checkout/payment |
-| **Vyon staff** | Membership onboarding; create accounts for active paying members when required; issue login credentials |
-| **Existing members** | Use `/login` when staff have provided credentials |
+| **Public visitors** | **Cannot** register themselves, create member accounts, or complete online checkout or payment on any public URL |
+| **Vyon staff** | Membership onboarding; create accounts for active paying members when required; issue login credentials; **payment operations** via existing authenticated **admin** workflows (not public `/payment`) |
+| **Existing members** | Use `/login` when staff have provided credentials — not a public payment path |
 | **`/register`** | Legacy **noindex** compatibility route — not public self-registration; **no** `/join` planned |
+| **`/payment`** | Legacy **noindex** public compatibility route — displays enquiry-only page; **no** online payment, checkout, or member payment functionality |
 
 ---
 

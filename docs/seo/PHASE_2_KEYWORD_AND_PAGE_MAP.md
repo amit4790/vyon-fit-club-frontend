@@ -16,7 +16,7 @@ Keyword clusters below are **search-intent candidates only** (no volume or ranki
 | `https://www.vyonfitclub.com/memberships` | Yes | Membership marketing: tier copy, **live API pricing** (base, GST, total), enquiry CTAs | **Shipped** (indexable marketing URL) |
 | `https://www.vyonfitclub.com/location/sushant-lok` | Yes | Hyperlocal NAP, hours, map, directions | **Shipped** (indexable marketing URL) |
 | `/#about`, `/#memberships`, etc. | N/A (fragments) | Same document as `/`; not separate canonical URLs | — |
-| `/login`, `/register`, `/payment`, `/admin/*`, … | No | Member login (`/login`), legacy compatibility (`/register`), staff/member funnels — **not** public registration or checkout | `noindex` / non-marketing |
+| `/login`, `/register`, `/payment`, `/admin/*`, … | No | Member login (`/login`); legacy noindex compatibility (`/register`, `/payment` → enquiry-only); **no** public registration, checkout, or online payment | `noindex` / non-marketing |
 
 Listed in `public/sitemap.xml`: `/`, `/memberships`, `/location/sushant-lok`.
 
@@ -143,7 +143,7 @@ Listed in `public/sitemap.xml`: `/`, `/memberships`, `/location/sushant-lok`.
 |------|--------|
 | `/login` | Existing **member** login (credentials issued by staff) — not public registration |
 | `/register` | **Legacy, noindex** compatibility route — must stay non-indexed; **not** public self-registration; no `/join` planned |
-| `/payment` | Staff/member payment funnel — not public online checkout |
+| `/payment` | **Legacy, noindex** public compatibility route — shows enquiry-only page; **no** online payment, checkout, or member payment. Staff payment work stays in authenticated admin workflows. |
 | `/admin/*`, `/member/*`, `/trainer/*`, `/gym/*` | Authenticated application |
 | Legacy `pages/Memberships` (if ever reattached) | Admin-priced catalog behind authenticated API |
 
