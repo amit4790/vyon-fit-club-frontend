@@ -4,17 +4,27 @@
  */
 
 import React from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Facebook, Instagram, Twitter, Linkedin } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Facebook, Instagram, MessageCircle, Youtube, type LucideIcon } from 'lucide-react'
 import vyonLogo from '../../../assets/images/logo/vyon-logo-footer.webp'
+import { getActivePublicSocialLinks, type PublicSocialLink } from '../../../data/socialLinks'
+import { PRIVACY_POLICY_PATH, TERMS_OF_SERVICE_PATH } from '../../../seo/site'
 
 type FooterNavItem = {
   label: string
   href: string
 }
 
+const SOCIAL_ICONS: Record<PublicSocialLink['id'], LucideIcon> = {
+  facebook: Facebook,
+  instagram: Instagram,
+  youtube: Youtube,
+  whatsapp: MessageCircle,
+}
+
 export const LandingFooter: React.FC = () => {
   const navigate = useNavigate()
+  const activeSocial = getActivePublicSocialLinks()
 
   const handleNavClick = (target: string) => {
     if (target.startsWith('#')) {
@@ -38,14 +48,6 @@ export const LandingFooter: React.FC = () => {
     { label: 'Group Strength', href: '#group-training' },
     { label: 'Functional Circuits', href: '#group-training' },
     { label: 'Personal Training', href: '#trainers' },
-  ]
-
-  const socialLabels = ['Facebook', 'Instagram', 'Twitter', 'LinkedIn']
-  const socialIcons = [
-    <Facebook key="fb" size={16} />,
-    <Instagram key="ig" size={16} />,
-    <Twitter key="tw" size={16} />,
-    <Linkedin key="in" size={16} />,
   ]
 
   return (
@@ -114,20 +116,31 @@ export const LandingFooter: React.FC = () => {
             <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-200 mb-2.5">
               Follow Us
             </h4>
-            <p className="text-xs text-neutral-400 mb-3">
-              Social profiles will be linked here once confirmed.
-            </p>
-            <div className="flex gap-2" aria-hidden="true">
-              {socialIcons.map((icon, i) => (
-                <span
-                  key={socialLabels[i]}
-                  className="p-2 bg-[#1F1F22] border border-neutral-800 rounded-lg text-neutral-500"
-                  title={socialLabels[i]}
-                >
-                  {icon}
-                </span>
-              ))}
-            </div>
+            {activeSocial.length > 0 ? (
+              <ul className="flex flex-wrap gap-2">
+                {activeSocial.map((link) => {
+                  const Icon = SOCIAL_ICONS[link.id]
+                  return (
+                    <li key={link.id}>
+                      <a
+                        href={link.href!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={link.label}
+                        className="inline-flex p-2 bg-[#1F1F22] border border-neutral-800 rounded-lg text-neutral-400 hover:text-[#8B1E3F] hover:border-neutral-700 transition-colors"
+                      >
+                        <Icon size={16} aria-hidden />
+                        <span className="sr-only">{link.label}</span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : (
+              <p className="text-xs text-neutral-500 leading-relaxed">
+                Social profile links will appear here once confirmed.
+              </p>
+            )}
           </div>
         </div>
 
@@ -146,8 +159,18 @@ export const LandingFooter: React.FC = () => {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <span className="text-neutral-500">Privacy Policy (coming soon)</span>
-            <span className="text-neutral-500">Terms of Service (coming soon)</span>
+            <Link
+              to={PRIVACY_POLICY_PATH}
+              className="hover:text-neutral-300 transition-colors text-neutral-500"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              to={TERMS_OF_SERVICE_PATH}
+              className="hover:text-neutral-300 transition-colors text-neutral-500"
+            >
+              Terms of Service
+            </Link>
             <button
               type="button"
               onClick={() => handleNavClick('#contact')}

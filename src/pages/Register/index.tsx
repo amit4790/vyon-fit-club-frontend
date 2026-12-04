@@ -3,7 +3,8 @@
  * User registration with selected membership plan
  */
 
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { PRIVACY_POLICY_PATH, TERMS_OF_SERVICE_PATH } from '../../seo/site'
 import { ArrowLeft } from 'lucide-react'
 import { LandingNavbar } from '../Landing/components/Navbar'
 import { LandingFooter } from '../Landing/components/Footer'
@@ -133,7 +134,14 @@ export default function Register() {
                       className="mt-1 w-4 h-4 accent-primary"
                     />
                     <label htmlFor="terms" className="text-text-secondary text-sm">
-                      I agree to the Terms & Conditions and Privacy Policy
+                      I agree to the{' '}
+                      <Link to={TERMS_OF_SERVICE_PATH} className="text-primary hover:underline">
+                        Terms of Service
+                      </Link>{' '}
+                      and{' '}
+                      <Link to={PRIVACY_POLICY_PATH} className="text-primary hover:underline">
+                        Privacy Policy
+                      </Link>
                     </label>
                   </div>
 

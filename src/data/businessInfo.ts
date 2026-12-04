@@ -1,5 +1,8 @@
 /**
  * Verified public business information for Vyon Fit Club (website + JSON-LD).
+ *
+ * Single source of truth for NAP, hours, maps, and contact links.
+ * Landing UI (Hero, Contact, FAQ, location page) must import hours from here — do not hard-code.
  */
 
 export const BUSINESS_NAME = 'Vyon Fit Club'
