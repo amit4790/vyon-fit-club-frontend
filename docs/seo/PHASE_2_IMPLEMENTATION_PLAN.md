@@ -57,13 +57,15 @@ Effort: **S** (≤1 day), **M** (2–4 days), **L** (1–2 weeks with content wa
 - Introduce `PublicLayout` (Navbar, Footer, `EnquiryModalProvider`, `GymJsonLd` scope per page)  
 - Add routes **only** for approved pages in keyword map  
 - **Memberships routing:**  
-  - Marketing: `/memberships` → real page (indexable)  
-  - Onboarding: keep `/register` noindex OR new `/join` path; do **not** resurrect admin `getPlanCatalog` on public marketing URL without auth strategy  
+  - Marketing: `/memberships` → indexable page (**shipped**)  
+  - **Not planned:** public `/join` or any visitor self-registration journey  
+  - `/register` remains a **legacy, noindex compatibility route** — must **not** provide public self-registration (see registration policy below)  
+  - Do **not** resurrect admin `getPlanCatalog` on public marketing URLs without auth strategy  
 - Extend `src/seo/site.ts` + `documentMeta.ts` for per-route title/description/canonical  
 - Update `sitemap.xml` + optional `lastmod`  
 
 **Dependencies:** Content for each URL (Track B)  
-**Risks:** Breaking `Registration` navigation; regression test enquiry + register flows  
+**Risks:** Breaking enquiry flows or staff/member app navigation; regression test enquiry + legacy `/register`/`/login` compatibility  
 
 ### A4. Selective static prerender (P1, M–L)
 
@@ -128,14 +130,20 @@ Effort: **S** (≤1 day), **M** (2–4 days), **L** (1–2 weeks with content wa
 | B6 | Testimonial policy | Homepage | Legal/owner |
 | B7 | Privacy Policy + Terms (minimal) | Footer URLs | Owner/legal |
 
-**Approved public pricing policy (enquiry-led joining; not “no prices on the site”):**
+**Approved public pricing and joining policy (not “no prices on the site”):**
 
 | Surface | Policy |
 |---------|--------|
 | **Homepage** (`/#memberships` section) | Membership cards show plan names and benefits **only** — **no prices**. Enquire + View membership → `/memberships`. |
-| **`/memberships`** | **Live** base prices, GST amount/percentage, and total payable from the **anonymous read-only public membership pricing API** (implemented and deployed on backend `main`; consumed by frontend PRs #16–#18). |
-| **Joining** | Enquiry-led and staff-managed in person. **No** public checkout, online payment, or self-service account creation on marketing URLs. |
-| **Staff / member app** | Existing login, registration (`/register` noindex), and admin flows unchanged. |
+| **`/memberships`** | **Live** base prices, GST amount/percentage, and total payable from the **anonymous read-only public membership pricing API** (implemented and deployed on backend `main`; consumed by frontend PRs #16–#18). Visitors may browse plans, view prices, and **submit membership enquiries only**. |
+| **Joining** | Enquiry-led and **staff-managed** in person. **No** public checkout, online payment, visitor self-registration, or self-service member account creation. |
+| **`/register`** | **Legacy, noindex** compatibility route. Stays non-indexed. Must **not** be treated or documented as a public sign-up path. **No** public `/join` registration journey is planned. |
+| **`/login`** | **Existing member login** for members who receive credentials from Vyon staff. Not a public registration entry point. Stays **noindex**. |
+| **`/payment`** | Staff/member funnel — not public checkout. Stays **noindex**. |
+| **Staff** | Handle membership onboarding; create accounts for **existing active, paying members** when required; issue login credentials to eligible members. |
+| **Staff / member app** | Authorised staff and issued members use existing admin/member/trainer flows unchanged. |
+
+**Public visitors can:** browse plans, view live prices on `/memberships`, submit enquiries. **Public visitors cannot:** register themselves, create member accounts, or pay online.
 
 ---
 
@@ -199,7 +207,7 @@ Prerender spike (A4)
 | ADMS subdomain conflated with www changes | **Never** touch `adms.vyonfitclub.com` in www SEO work |
 | Thin duplicate pages | Gate each URL on unique word count + owner sign-off |
 | Prerender breaks enquiry modal | UAT on preview; exclude interactive-only paths |
-| `/memberships` breaks registration | Router contract + E2E smoke |
+| Marketing URLs reintroduce public self-registration or checkout | `verify-no-public-onboarding`; product policy above; E2E enquiry smoke |
 | Fabricated reviews/hours | Owner audit sign-off checklist |
 
 ---
@@ -238,6 +246,7 @@ Prerender spike (A4)
 - Paid rank trackers / AI content farms  
 - Cloudflare/WAF changes affecting ADMS  
 - Expanding public membership API beyond anonymous read-only plan pricing (already deployed)  
+- Public `/join` or any visitor self-registration / self-service account creation journey  
 - Review schema from on-page testimonials  
 
 ---
@@ -248,4 +257,4 @@ Prerender spike (A4)
 - [ ] Hours / 24/7 / testimonials decisions documented  
 - [ ] First URL chosen (recommend `/location/sushant-lok`)  
 - [ ] Prerender spike go/no-go  
-- [ ] Memberships routing strategy signed off  
+- [x] Memberships marketing URL + enquiry-only joining (shipped; no public registration)  

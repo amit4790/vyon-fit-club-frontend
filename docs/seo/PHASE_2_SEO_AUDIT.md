@@ -1,6 +1,6 @@
 # Phase 2 — Vyon Fit Club SEO Audit
 
-> **Historical baseline (2026-11-29).** Route, membership, and sitemap findings below reflect `main` at Phase 1 merge. Later implementation superseded parts of this document — for example indexable `/memberships` and `/location/sushant-lok`, live public membership pricing on `/memberships`, prerender for those URLs, and centralized `businessInfo.ts` hours/NAP. Use `PHASE_2_KEYWORD_AND_PAGE_MAP.md`, `PHASE_2_IMPLEMENTATION_PLAN.md`, and `A1_TRUST_ACCURACY_AUDIT.md` for current status; keep this file for dated audit context.
+> **Historical baseline (2026-11-29).** Route, membership, and sitemap findings below reflect `main` at Phase 1 merge. Later implementation superseded parts of this document — for example indexable `/memberships` and `/location/sushant-lok`, live public membership pricing on `/memberships`, prerender for those URLs, and centralized `businessInfo.ts` hours/NAP. **Registration policy (current):** public visitors cannot self-register or create accounts; `/register` remains a **legacy noindex** route (not a public sign-up path); staff create member accounts and issue credentials; `/login` is for existing members. No public `/join` is planned. See `PHASE_2_IMPLEMENTATION_PLAN.md` for the definitive policy table. Use `PHASE_2_KEYWORD_AND_PAGE_MAP.md` and `A1_TRUST_ACCURACY_AUDIT.md` for current status; keep this file for dated audit context.
 
 **Date:** 2026-11-29  
 **Site:** https://www.vyonfitclub.com/  

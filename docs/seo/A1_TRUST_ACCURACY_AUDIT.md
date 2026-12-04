@@ -82,7 +82,7 @@ Use these labels in the inventory below. **Internal consistency is not proof of 
 | A1-M04 | Pricing implementation | Base + GST + total on `/memberships` | `MembershipPricedPlanSection.tsx` | INDEPENDENTLY VERIFIED (product policy) | Live public API pricing; unchanged in A1 | None | No |
 | A1-K01 | Marketing | “world-class”, “champions”, “YOUR STRONGEST SELF…” | About, CTABanner, etc. | UNVERIFIED (subjective) | Generic marketing, not factual counts | Optional owner tone review | No |
 | A1-K02 | Offer | “Book a free assessment” | `CTABanner.tsx`, enquiry modal | AWAITING OWNER CONFIRMATION | No policy doc in repo | Confirm free assessment is offered | No |
-| A1-K03 | Enquiry model | No public checkout / self-registration on marketing | Routes + copy | INDEPENDENTLY VERIFIED (product policy) | `verify-no-public-onboarding` in build | Preserve | No |
+| A1-K03 | Enquiry / accounts | No public checkout, online payment, visitor self-registration, or self-service member account creation on marketing URLs | Routes + copy + `verify-no-public-onboarding` | INDEPENDENTLY VERIFIED (product policy) | Visitors: browse plans, view `/memberships` prices, enquire only. Staff: onboarding and staff-created accounts; `/register` legacy noindex only; `/login` for issued members | Preserve | No |
 
 ---
 
@@ -134,8 +134,22 @@ Record build result in PR description after CI/local run.
 
 ---
 
+## Registration and account policy (SEO documentation)
+
+Aligned with `PHASE_2_IMPLEMENTATION_PLAN.md` — **not** independently verified by this audit beyond code guards and approved product rules:
+
+| Audience | Allowed |
+|----------|---------|
+| **Public visitors** | Browse plans; view live prices on `/memberships`; submit membership enquiries |
+| **Public visitors** | **Cannot** register themselves, create member accounts, or complete online checkout/payment |
+| **Vyon staff** | Membership onboarding; create accounts for active paying members when required; issue login credentials |
+| **Existing members** | Use `/login` when staff have provided credentials |
+| **`/register`** | Legacy **noindex** compatibility route — not public self-registration; **no** `/join` planned |
+
+---
+
 ## References
 
-- `docs/seo/PHASE_2_IMPLEMENTATION_PLAN.md` — A1 work list  
+- `docs/seo/PHASE_2_IMPLEMENTATION_PLAN.md` — A1 work list and definitive pricing/registration policy  
 - `docs/seo/PHASE_2_SEO_AUDIT.md` — historical issues (partially superseded by later PRs)  
 - `src/data/businessInfo.ts` — NAP and hours source of truth  
