@@ -2,7 +2,16 @@
 
 **Branch:** `seo/homepage-claims-accuracy`  
 **Baseline:** `origin/main` (post A2)  
-**Date:** 2025-12-04  
+**Date:** 2026-12-04  
+
+## Business hours (owner-confirmed)
+
+Published in `src/data/businessInfo.ts` only:
+
+- **Monday–Saturday:** 6:00 AM – 12:00 AM (midnight); JSON-LD `closes: "00:00"`
+- **Sunday:** 11:00 AM – 11:00 PM (unchanged)
+
+All landing, location, memberships, FAQ, footer, Contact, and `OPENING_HOURS_JSON_LD` import these constants.
 
 ## Scope
 
@@ -50,6 +59,7 @@ Deployed HTML text and JSON-LD on current `main` did not contain those strings b
 ## Implementation (this branch)
 
 - `src/pages/Landing/components/Hero.tsx` — Trust row: 5-star visual, **4.9 Rating**, **500+ Active Members**, `BUSINESS_HOURS_DISPLAY_SHORT` (no hardcoded review count).
+- `src/data/businessInfo.ts` — Owner-confirmed hours (midnight weekday close, Sunday unchanged); JSON-LD via `OPENING_HOURS_JSON_LD`.
 
 ## Verification commands
 
@@ -57,5 +67,6 @@ Deployed HTML text and JSON-LD on current `main` did not contain those strings b
 npm run build
 # grep active source (exclude node_modules):
 rg "4\.9|500\+|24/7|Open Daily|5 AM|11 PM" src index.html
+rg "11:59|23:59" src index.html
 rg -i "aggregateRating" src
 ```
