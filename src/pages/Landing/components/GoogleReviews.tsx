@@ -4,6 +4,11 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
+import {
+  GOOGLE_MAPS_ATTRIBUTION_LINK,
+  GOOGLE_MAPS_ATTRIBUTION_LOGO_URL,
+  GOOGLE_USER_CONTENT_POLICY_URL,
+} from '../../../constants/googleMapsAttribution'
 import { GOOGLE_MAPS_LISTING_URL } from '../../../data/businessInfo'
 import { useInViewOnce } from '../../../hooks/useInViewOnce'
 import { publicService } from '../../../services/publicService'
@@ -96,9 +101,19 @@ export const GoogleReviews: React.FC = () => {
       </div>
 
       <p className="text-xs text-neutral-500 leading-relaxed mb-6 max-w-3xl">
-        Reviews shown here are loaded from Google when available (up to five entries, ordered by
-        relevance). Google does not verify every review. We do not edit or replace Google review
-        text on this site.
+        When enabled, this section loads up to <strong className="font-medium text-neutral-400">five</strong>{' '}
+        reviews from Google Maps, ordered by relevance (not a complete history). Google does not
+        verify every review individually. Google checks for fake content and may remove content that
+        violates its policies when identified. See Google's{' '}
+        <a
+          href={GOOGLE_USER_CONTENT_POLICY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#8B1E3F] hover:text-[#a3234a] underline underline-offset-2"
+        >
+          user-generated content policies
+        </a>
+        . Vyon does not edit or replace Google review text on this site.
       </p>
 
       {loadState === 'loading' ? (
@@ -244,7 +259,37 @@ export const GoogleReviews: React.FC = () => {
         </div>
       ) : null}
 
-      <p className="text-[11px] text-neutral-600 mt-6">Reviews powered by Google</p>
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-6 pt-4 border-t border-neutral-800/60">
+        <a
+          href={GOOGLE_MAPS_ATTRIBUTION_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center shrink-0 min-h-[20px]"
+          aria-label="Google Maps"
+        >
+          <img
+            src={GOOGLE_MAPS_ATTRIBUTION_LOGO_URL}
+            alt=""
+            width={120}
+            height={16}
+            className="h-4 w-auto max-w-[140px]"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <p className="text-xs text-neutral-500 leading-relaxed">
+          Review ratings and text are provided by{' '}
+          <a
+            href={GOOGLE_MAPS_ATTRIBUTION_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-300 hover:text-neutral-100 underline underline-offset-2"
+          >
+            Google Maps
+          </a>
+          .
+        </p>
+      </div>
     </section>
   )
 }
