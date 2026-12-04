@@ -1,24 +1,27 @@
 ﻿/**
- * Landing Page Footer
- * Streamlined footer with Programs replace for Operating Hours
+ * Landing Page Footer — brand, hours, contact; compact legal bar.
  */
 
 import React from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { navigateToHomeSection } from '../../../utils/homeSectionNavigation'
+import { Link } from 'react-router-dom'
 import { Facebook, Instagram, MessageCircle, Youtube, type LucideIcon } from 'lucide-react'
 import vyonLogo from '../../../assets/images/logo/vyon-logo-footer.webp'
 import { getActivePublicSocialLinks, type PublicSocialLink } from '../../../data/socialLinks'
 import {
+  BUSINESS_ADDRESS_LINES,
+  BUSINESS_EMAIL,
+  BUSINESS_EMAIL_MAILTO,
+  BUSINESS_HOURS_DISPLAY_MULTILINE,
+  BUSINESS_PHONE,
+  BUSINESS_PHONE_TEL,
+  GOOGLE_MAPS_DIRECTIONS_URL,
+} from '../../../data/businessInfo'
+import {
+  LOCATION_SUSHANT_LOK_PATH,
   MEMBERSHIPS_MARKETING_PATH,
   PRIVACY_POLICY_PATH,
   TERMS_OF_SERVICE_PATH,
 } from '../../../seo/site'
-
-type FooterNavItem = {
-  label: string
-  href: string
-}
 
 const SOCIAL_ICONS: Record<PublicSocialLink['id'], LucideIcon> = {
   facebook: Facebook,
@@ -28,95 +31,32 @@ const SOCIAL_ICONS: Record<PublicSocialLink['id'], LucideIcon> = {
 }
 
 export const LandingFooter: React.FC = () => {
-  const navigate = useNavigate()
-  const { pathname } = useLocation()
   const activeSocial = getActivePublicSocialLinks()
-
-  const handleNavClick = (target: string) => {
-    navigateToHomeSection(navigate, pathname, target)
-  }
-
-  const quickLinks: FooterNavItem[] = [
-    { label: 'About Us', href: '#about' },
-    { label: 'Memberships', href: MEMBERSHIPS_MARKETING_PATH },
-    { label: 'Trainers', href: '#trainers' },
-    { label: 'FAQ', href: '#faq' },
-    { label: 'Gym location (Sushant Lok)', href: '/location/sushant-lok' },
-  ]
-
-  const programs: FooterNavItem[] = [
-    { label: 'HIIT Training', href: '#group-training' },
-    { label: 'Group Strength', href: '#group-training' },
-    { label: 'Functional Circuits', href: '#group-training' },
-    { label: 'Personal Training', href: '#trainers' },
-  ]
 
   return (
     <footer className="bg-[#161618] border-t border-neutral-800/80 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+          {/* Brand */}
           <div>
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-3">
               <img
                 src={vyonLogo}
-                alt="VYON"
+                alt="Vyon Fit Club"
                 width={48}
                 height={48}
                 loading="lazy"
                 decoding="async"
-                className="h-6 w-6 rounded-md object-cover"
+                className="h-7 w-7 rounded-md object-cover"
               />
               <span className="font-bold text-sm tracking-wider text-neutral-100">
                 VYON FIT CLUB
               </span>
             </div>
-            <p className="text-xs text-neutral-400 leading-relaxed">
-              Premium fitness club dedicated to helping you achieve your ultimate transformation goals.
+            <p className="text-xs text-neutral-400 leading-relaxed max-w-xs mb-4">
+              Premium gym in Sushant Lok, Gurugram — strength training, group classes, and
+              membership plans. Enquire to visit or join with our team.
             </p>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-200 mb-2.5">
-              Quick Links
-            </h4>
-            <ul className="space-y-1.5">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick(link.href)}
-                    className="text-xs text-neutral-400 hover:text-[#8B1E3F] transition-colors bg-none border-none cursor-pointer p-0"
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-200 mb-2.5">
-              Programs
-            </h4>
-            <ul className="space-y-1.5">
-              {programs.map((program) => (
-                <li key={program.label}>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick(program.href)}
-                    className="text-xs text-neutral-400 hover:text-[#8B1E3F] transition-colors bg-none border-none cursor-pointer p-0"
-                  >
-                    {program.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-200 mb-2.5">
-              Follow Us
-            </h4>
             {activeSocial.length > 0 ? (
               <ul className="flex flex-wrap gap-2">
                 {activeSocial.map((link) => {
@@ -137,15 +77,53 @@ export const LandingFooter: React.FC = () => {
                   )
                 })}
               </ul>
-            ) : (
-              <p className="text-xs text-neutral-500 leading-relaxed">
-                Social profile links will appear here once confirmed.
+            ) : null}
+          </div>
+
+          {/* Hours */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-200 mb-3">
+              Hours of operation
+            </h4>
+            <ul className="space-y-1.5 text-xs text-neutral-400">
+              {BUSINESS_HOURS_DISPLAY_MULTILINE.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-200 mb-3">
+              Contact
+            </h4>
+            <address className="not-italic text-xs text-neutral-400 leading-relaxed space-y-2">
+              <p>{BUSINESS_ADDRESS_LINES.join(', ')}</p>
+              <p>
+                <a href={BUSINESS_PHONE_TEL} className="hover:text-[#8B1E3F] transition-colors">
+                  {BUSINESS_PHONE}
+                </a>
               </p>
-            )}
+              <p>
+                <a href={BUSINESS_EMAIL_MAILTO} className="hover:text-[#8B1E3F] transition-colors">
+                  {BUSINESS_EMAIL}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={GOOGLE_MAPS_DIRECTIONS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#8B1E3F] hover:text-[#a3234a] underline underline-offset-2"
+                >
+                  Get directions on Google Maps
+                </a>
+              </p>
+            </address>
           </div>
         </div>
 
-        <div className="border-t border-neutral-800/80 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
+        <div className="border-t border-neutral-800/80 mt-10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
           <p className="text-center sm:text-left">
             &copy; {new Date().getFullYear()} Vyon Fit Club ·{' '}
             <span className="text-neutral-500">Powered by </span>
@@ -159,27 +137,26 @@ export const LandingFooter: React.FC = () => {
             </a>
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <nav
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
+            aria-label="Footer legal and pages"
+          >
             <Link
-              to={PRIVACY_POLICY_PATH}
-              className="hover:text-neutral-300 transition-colors text-neutral-500"
+              to={MEMBERSHIPS_MARKETING_PATH}
+              className="hover:text-neutral-300 transition-colors"
             >
+              Memberships
+            </Link>
+            <Link to={LOCATION_SUSHANT_LOK_PATH} className="hover:text-neutral-300 transition-colors">
+              Location
+            </Link>
+            <Link to={PRIVACY_POLICY_PATH} className="hover:text-neutral-300 transition-colors">
               Privacy Policy
             </Link>
-            <Link
-              to={TERMS_OF_SERVICE_PATH}
-              className="hover:text-neutral-300 transition-colors text-neutral-500"
-            >
+            <Link to={TERMS_OF_SERVICE_PATH} className="hover:text-neutral-300 transition-colors">
               Website Terms of Use
             </Link>
-            <button
-              type="button"
-              onClick={() => handleNavClick('#contact')}
-              className="hover:text-neutral-300 transition-colors bg-none border-none cursor-pointer p-0 text-neutral-500"
-            >
-              Contact
-            </button>
-          </div>
+          </nav>
         </div>
       </div>
     </footer>

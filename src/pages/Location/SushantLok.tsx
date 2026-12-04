@@ -15,10 +15,10 @@ import {
   BUSINESS_NAME,
   BUSINESS_PHONE,
   BUSINESS_PHONE_TEL,
-  GOOGLE_MAPS_DIRECTIONS_URL,
-  GOOGLE_MAPS_EMBED_URL,
-  GOOGLE_MAPS_LISTING_URL,
 } from '../../data/businessInfo'
+import { VyonGoogleMapEmbed } from '../../components/maps/VyonGoogleMapEmbed'
+import { GoogleReviews } from '../Landing/components/GoogleReviews'
+import { MEMBERSHIPS_MARKETING_PATH } from '../../seo/site'
 import { isGymStaff } from '../../auth/authorization'
 import { AuthService } from '../../services/auth'
 import { LandingNavbar } from '../Landing/components/Navbar'
@@ -113,36 +113,7 @@ function LocationPageContent() {
                 </div>
               </div>
 
-              <div className="space-y-4">
-                <div className="relative w-full aspect-[4/3] min-h-[18rem] rounded-xl overflow-hidden border border-neutral-800 bg-[#1F1F22]">
-                  <iframe
-                    title="Map showing Vyon Fit Club in Sushant Lok, Sector 43, Gurugram"
-                    src={GOOGLE_MAPS_EMBED_URL}
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    className="absolute inset-0 h-full w-full border-0"
-                    allowFullScreen
-                  />
-                </div>
-                <div className="flex flex-col gap-2 text-sm">
-                  <a
-                    href={GOOGLE_MAPS_DIRECTIONS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#8B1E3F] hover:text-[#a3234a] underline underline-offset-2 w-fit"
-                  >
-                    Get directions on Google Maps
-                  </a>
-                  <a
-                    href={GOOGLE_MAPS_LISTING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#8B1E3F] hover:text-[#a3234a] underline underline-offset-2 w-fit"
-                  >
-                    View listing on Google Maps
-                  </a>
-                </div>
-              </div>
+              <VyonGoogleMapEmbed heading="FIND US" />
             </div>
           </div>
         </section>
@@ -154,8 +125,14 @@ function LocationPageContent() {
             </h2>
             <p className="body text-neutral-400 mb-6 leading-relaxed">
               Members and visitors at our Sushant Lok club can access the training and coaching
-              options below. For plan details and pricing, contact our team — public prices are not
-              listed on the website.
+              options below. Compare membership tiers on our{' '}
+              <Link
+                to={MEMBERSHIPS_MARKETING_PATH}
+                className="text-[#8B1E3F] hover:text-[#a3234a] underline underline-offset-2"
+              >
+                memberships page
+              </Link>{' '}
+              or enquire — joining is handled with our team in person.
             </p>
             <ul className="space-y-3 mb-8">
               {CONFIRMED_OFFERINGS.map((item) => (
@@ -180,7 +157,13 @@ function LocationPageContent() {
           </div>
         </section>
 
-        <section className="landing-section bg-bg-primary" aria-labelledby="location-contact-heading">
+        <section className="landing-section bg-bg-primary">
+          <div className="landing-container max-w-4xl">
+            <GoogleReviews />
+          </div>
+        </section>
+
+        <section className="landing-section bg-[#161618]" aria-labelledby="location-contact-heading">
           <div className="landing-container max-w-3xl text-center">
             <h2 id="location-contact-heading" className="section-title tracking-wider uppercase text-neutral-100 mb-3">
               Contact &amp; enquire

@@ -1,11 +1,11 @@
 ﻿/**
- * Contact Section
- * Contact information and map with updated background and styled icon badges
+ * Contact Section — NAP, shared map embed, Google reviews.
  */
 
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { VyonGoogleMapEmbed } from '../../../components/maps/VyonGoogleMapEmbed'
 import {
   BUSINESS_ADDRESS_LINES,
   BUSINESS_EMAIL,
@@ -13,10 +13,8 @@ import {
   BUSINESS_HOURS_DISPLAY_MULTILINE,
   BUSINESS_PHONE,
   BUSINESS_PHONE_TEL,
-  GOOGLE_MAPS_DIRECTIONS_URL,
-  GOOGLE_MAPS_EMBED_URL,
-  GOOGLE_MAPS_LISTING_URL,
 } from '../../../data/businessInfo'
+import { GoogleReviews } from './GoogleReviews'
 
 type ContactRow = {
   icon: React.ReactNode
@@ -70,7 +68,7 @@ export const Contact: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
           <div className="space-y-4">
             {contactInfo.map((info, i) => (
               <div
@@ -99,42 +97,12 @@ export const Contact: React.FC = () => {
                 </div>
               </div>
             ))}
-            <div className="flex flex-col gap-1.5 text-xs text-neutral-400 px-1">
-              <a
-                href={GOOGLE_MAPS_DIRECTIONS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#8B1E3F] hover:text-[#a3234a] underline underline-offset-2 w-fit"
-              >
-                Get directions on Google Maps
-              </a>
-              <a
-                href={GOOGLE_MAPS_LISTING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#8B1E3F] hover:text-[#a3234a] underline underline-offset-2 w-fit"
-              >
-                Read Google Reviews
-              </a>
-            </div>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <div className="relative w-full aspect-[4/3] min-h-[18rem] rounded-xl overflow-hidden border border-neutral-800 bg-[#1F1F22] shadow-inner">
-              <iframe
-                title="Map showing Vyon Fit Club in Sushant Lok, Sector 43, Gurugram"
-                src={GOOGLE_MAPS_EMBED_URL}
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="absolute inset-0 h-full w-full border-0"
-                allowFullScreen
-              />
-            </div>
-            <p className="caption text-neutral-500 text-center">
-              {BUSINESS_ADDRESS_LINES.join(', ')}
-            </p>
-          </div>
+          <VyonGoogleMapEmbed heading="VISIT VYON" />
         </div>
+
+        <GoogleReviews />
       </div>
     </section>
   )

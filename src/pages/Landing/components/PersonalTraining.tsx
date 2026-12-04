@@ -70,7 +70,7 @@ export const PersonalTraining: React.FC = () => {
               src={personalTraining720}
               srcSet={`${personalTraining720} 720w, ${personalTraining1280} 1280w`}
               sizes={LANDING_HALF_COLUMN_SIZES}
-              alt="Personal Training"
+              alt="Personal training at Vyon Fit Club, Sushant Lok Gurugram"
               width={1536}
               height={1024}
               loading="lazy"

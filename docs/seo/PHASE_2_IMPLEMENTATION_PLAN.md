@@ -39,14 +39,39 @@ Effort: **S** (≤1 day), **M** (2–4 days), **L** (1–2 weeks with content wa
 ### A2. Hyperlocal on-page enhancement on `/` (P1, S)
 
 **Impact:** Better relevance for Sector 43 / Sushant Lok queries without new URLs  
-**Work:**
 
-- Visible or sr-only H1 refinement including locality (per brand choice)  
-- First paragraph in About/Contact with natural local terms  
-- Improve map: embed Google Maps iframe (no API key needed for basic embed) using verified address  
-- Strengthen image `alt` with gym name + locality where natural  
+**Status (2026-12-04, branch `seo/a2-local-contact-footer-reviews`):**
 
-**Dependencies:** Map embed policy, hours in Contact  
+- **Done:** Footer redesign (brand + hours + contact from `businessInfo.ts`); shared map presentation (`VyonGoogleMapEmbed`) on Contact and `/location/sushant-lok`; About/training image alts and About locality copy; Google Reviews UI with viewport-triggered fetch (no fabricated data).
+- **Indexable footprint unchanged:** `/`, `/memberships`, `/location/sushant-lok` only.
+- **Google reviews — not validated live** unless backend Places credentials are set and tested against a real API response. Frontend/backend contract: `GET /api/public/google-reviews` with `Cache-Control: no-store`. No client or server persistence of review text; frontend keeps data only in component state.
+
+#### Google Places reviews — do not activate until (owner / legal)
+
+Live integration must **remain off** (backend env unset) until **all** of the following are satisfied:
+
+1. **Privacy Policy** and **Website Terms of Use** are owner/legal-approved (current site copies remain draft/noindex policy until approval — do not treat them as final).
+2. Approved legal text incorporates applicable **Google Maps Platform** terms and privacy requirements for displaying Places data and user reviews.
+3. **`GOOGLE_PLACES_PLACE_ID`** is verified against the official Vyon Fit Club Google Maps listing (must match `GOOGLE_MAPS_LISTING_URL` / embed in `businessInfo.ts`).
+
+Engineering must **not** mark the integration “live” in docs until a real API response has been validated in a controlled test.
+
+#### Google Cloud controls (configure before enabling credentials)
+
+Do **not** assume quotas or alerts exist. Owner/Google Cloud admin should **before** setting Render env vars:
+
+| Control | Action |
+|---------|--------|
+| API | Enable **Places API (New)** only on the existing project (no new project in this task). |
+| API key | Server key in Render **only** (`GOOGLE_PLACES_API_KEY`); restrict key to Places API (New); use IP/app restrictions appropriate for Render egress. |
+| Quota | Set a **low initial daily request cap** on Place Details (New) suited to marketing traffic; raise only after monitoring. |
+| Billing | Ensure billing alerts / budget notifications; monitor usage by SKU in Cloud Console. |
+| Abuse | Do not rate-limit by untrusted `X-Forwarded-For` or other client-supplied headers; rely on API key restrictions and platform quota. |
+
+Render env: `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACES_PLACE_ID`, optional `GOOGLE_PLACES_REQUEST_TIMEOUT_SECONDS`. No Redis or additional paid cache layer.
+
+**Remaining (optional):** Further homepage copy polish; owner-confirmed hours still pending in `businessInfo.ts`.
+
 **GSC:** Monitor impressions queries after 4–8 weeks  
 
 ### A3. Public page architecture + router migration (P1, M)
