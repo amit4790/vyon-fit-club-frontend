@@ -6,7 +6,7 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { WebsiteLegalAcknowledgement } from '../../components/legal/WebsiteLegalAcknowledgement'
+import { WebsiteLegalNotice } from '../../components/legal/WebsiteLegalNotice'
 import { ArrowLeft } from 'lucide-react'
 import { LandingNavbar } from '../Landing/components/Navbar'
 import { LandingFooter } from '../Landing/components/Footer'
@@ -35,8 +35,6 @@ export default function Registration() {
     confirmPassword: '',
   })
   const [errors, setErrors] = useState<Partial<CustomerInfo>>({})
-  const [websiteLegalRead, setWebsiteLegalRead] = useState(false)
-  const [legalAckError, setLegalAckError] = useState<string | null>(null)
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -77,11 +75,6 @@ export default function Registration() {
   }
 
   const handleContinue = () => {
-    if (!websiteLegalRead) {
-      setLegalAckError('Please confirm you have read the draft website Privacy Policy and Terms of Use.')
-      return
-    }
-    setLegalAckError(null)
     if (validateForm()) {
       navigate('/memberships', {
         state: { customerInfo: formData },
@@ -298,26 +291,13 @@ export default function Registration() {
                 )}
               </div>
 
-              <WebsiteLegalAcknowledgement
-                checkboxId="registration-website-legal-ack"
-                checked={websiteLegalRead}
-                onCheckedChange={(checked) => {
-                  setWebsiteLegalRead(checked)
-                  if (checked) setLegalAckError(null)
-                }}
-              />
-              {legalAckError ? (
-                <p className="text-red-500 text-xs mt-1" role="alert">
-                  {legalAckError}
-                </p>
-              ) : null}
+              <WebsiteLegalNotice />
 
               {/* Continue Button */}
               <button
                 type="button"
                 onClick={handleContinue}
-                className="w-full py-2.5 px-4 bg-gradient-to-r from-primary to-accent text-text-secondary font-semibold rounded-lg hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 uppercase tracking-wide text-sm mt-4 disabled:opacity-50 disabled:pointer-events-none"
-                disabled={!websiteLegalRead}
+                className="w-full py-2.5 px-4 bg-gradient-to-r from-primary to-accent text-text-secondary font-semibold rounded-lg hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 uppercase tracking-wide text-sm mt-4"
               >
                 Continue
               </button>

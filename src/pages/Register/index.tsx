@@ -5,7 +5,7 @@
 
 import React from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { WebsiteLegalAcknowledgement } from '../../components/legal/WebsiteLegalAcknowledgement'
+import { WebsiteLegalNotice } from '../../components/legal/WebsiteLegalNotice'
 import { ArrowLeft } from 'lucide-react'
 import { LandingNavbar } from '../Landing/components/Navbar'
 import { LandingFooter } from '../Landing/components/Footer'
@@ -34,13 +34,8 @@ export default function Register() {
   const location = useLocation()
   const state = location.state as LocationState | null
   const selectedPlan = state?.selectedPlan
-  const [websiteLegalRead, setWebsiteLegalRead] = React.useState(false)
-
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault()
-    if (!websiteLegalRead) {
-      return
-    }
   }
 
   return (
@@ -135,17 +130,11 @@ export default function Register() {
                     />
                   </div>
 
-                  <WebsiteLegalAcknowledgement
-                    checkboxId="register-website-legal-ack"
-                    required
-                    checked={websiteLegalRead}
-                    onCheckedChange={setWebsiteLegalRead}
-                  />
+                  <WebsiteLegalNotice />
 
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    disabled={!websiteLegalRead}
                     className="w-full h-11 px-4 bg-gradient-to-r from-primary to-accent text-text-secondary font-semibold rounded-lg hover:shadow-lg hover:-translate-y-1 transition-all duration-300 uppercase tracking-wide"
                   >
                     Create Account

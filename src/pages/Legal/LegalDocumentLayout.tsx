@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom'
 import { LandingNavbar } from '../Landing/components/Navbar'
 import { LandingFooter } from '../Landing/components/Footer'
 import { BUSINESS_EMAIL, BUSINESS_EMAIL_MAILTO } from '../../data/businessInfo'
-import { LEGAL_DRAFT_NOTICE, LEGAL_LAST_UPDATED } from '../../content/legal/constants'
+import { LEGAL_DRAFT_NOTICE, LEGAL_DRAFT_STATUS_LABEL } from '../../content/legal/constants'
 
 interface TocItem {
   id: string
@@ -34,7 +34,9 @@ export const LegalDocumentLayout: React.FC<LegalDocumentLayoutProps> = ({
         </p>
         <h1 className="page-title text-neutral-100 mb-2">{title}</h1>
         <p className="text-sm text-neutral-500 mb-6">
-          Last updated: <time dateTime="2025-12-04">{LEGAL_LAST_UPDATED}</time>
+          Status: <span className="text-neutral-400">{LEGAL_DRAFT_STATUS_LABEL}</span>
+          {' · '}
+          A publication date will appear here after owner and counsel approve final text.
         </p>
 
         <p className="mb-8 text-sm text-amber-100/90 border border-amber-900/40 bg-amber-950/25 rounded-lg px-4 py-3 leading-relaxed">

@@ -1,6 +1,6 @@
 import { BUSINESS_EMAIL, BUSINESS_NAME } from '../../data/businessInfo'
 import { Link } from 'react-router-dom'
-import { LegalSection, LegalTodo } from './LegalSection'
+import { LegalSection } from './LegalSection'
 
 export const TERMS_TOC = [
   { id: 'intro', label: 'Introduction' },
@@ -24,9 +24,10 @@ export function TermsOfUseContent() {
     <>
       <LegalSection id="intro" title="1. Introduction">
         <p>
-          These Website Terms of Use ({'"'}Terms{'"'}) govern access to <strong>www.vyonfitclub.com</strong>{' '}
-          and related web pages operated by {BUSINESS_NAME}. By using the website, you agree to these
-          Terms. If you do not agree, please do not use the site.
+          These Website Terms of Use ({'"'}Terms{'"'}) are a <strong>draft</strong> description of
+          how we intend <strong>www.vyonfitclub.com</strong> and related public pages to be used.
+          They are operated by {BUSINESS_NAME}. This draft is <strong>not</strong> a binding contract
+          until published as final after owner and legal counsel approval.
         </p>
       </LegalSection>
 
@@ -59,13 +60,12 @@ export function TermsOfUseContent() {
 
       <LegalSection id="enquiries" title="4. Enquiry submissions">
         <p>
-          When you submit an enquiry, you confirm that the contact details you provide are accurate
-          and that you consent to us using them to respond about membership, training or visits.
-          See our{' '}
+          When you submit an enquiry, please provide accurate contact details so we can respond
+          about membership, training or visits. See our{' '}
           <Link to="/privacy" className="text-[#8B1E3F] underline underline-offset-2">
             Privacy Policy
           </Link>{' '}
-          for how enquiry data is handled.
+          (draft) for how enquiry data is handled in our systems.
         </p>
         <p>
           Submitting an enquiry does not create a membership contract or reserve a specific price or
@@ -92,9 +92,8 @@ export function TermsOfUseContent() {
 
       <LegalSection id="external" title="7. External links">
         <p>
-          The website may link to third-party sites (for example Google Maps, social media, or
-          partners). We are not responsible for their content or privacy practices. Use them at your
-          own risk and review their terms.
+          The website may link to third-party sites (for example Google Maps or social media). We are
+          not responsible for their content or privacy practices. Review their terms before use.
         </p>
       </LegalSection>
 
@@ -110,44 +109,46 @@ export function TermsOfUseContent() {
 
       <LegalSection id="accounts" title="9. Accounts">
         <p>
-          Where you create or use an account, you are responsible for safeguarding your password and
-          for activity under your account. Notify us promptly if you suspect unauthorised access.
+          The website supports sign-in via <code className="text-neutral-300">POST /api/auth/login</code>{' '}
+          (email or phone and password). Where you create or use an account, you are responsible for
+          safeguarding your password and for activity under your account. Notify us promptly if you
+          suspect unauthorised access.
         </p>
       </LegalSection>
 
-      <LegalSection id="liability" title="10. Limitation of liability">
+      <LegalSection id="liability" title="10. Limitation of liability (draft)">
         <p>
-          To the maximum extent permitted by <strong>applicable law in India</strong>, {BUSINESS_NAME}{' '}
-          and its operators are not liable for indirect, incidental or consequential damages arising
-          from use of the website. Our total liability for claims relating to the website is limited
-          to the amount you paid us for website-specific paid services in the twelve months before
-          the claim (if any), or zero for free browsing.
+          The following is <strong>placeholder draft wording</strong> for counsel review and must
+          not be treated as final:
         </p>
         <p>
-          Nothing in these Terms excludes liability that cannot be excluded under applicable law
-          (including certain consumer rights where they apply).
+          To the maximum extent permitted by applicable law in India, {BUSINESS_NAME} and its
+          operators would seek to limit indirect, incidental or consequential damages arising from
+          use of the website. Nothing in these Terms is intended to exclude liability that cannot be
+          excluded under applicable law (including certain consumer rights where they apply).
         </p>
-        <LegalTodo>
-          Have counsel review liability caps and consumer-law applicability for your business model.
-        </LegalTodo>
+        <p>
+          Questions about liability limits for your business model should be resolved with qualified
+          counsel before this page is published as final.
+        </p>
       </LegalSection>
 
-      <LegalSection id="law" title="11. Governing law and disputes">
-        <LegalTodo>
-          Confirm preferred courts/venue (e.g. Gurugram, Haryana) and whether arbitration applies.
-        </LegalTodo>
+      <LegalSection id="law" title="11. Governing law and disputes (draft)">
         <p>
-          These Terms are governed by the laws of <strong>India</strong>. Disputes relating to the
-          website should be raised with us first at{' '}
-          <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a> so we can try to resolve them
-          informally.
+          We intend these Terms to be governed by the laws of <strong>India</strong>. Courts,
+          venue and any arbitration process are <strong>not finalised in this draft</strong>. Before
+          publication, confirm preferred dispute handling with counsel.
+        </p>
+        <p>
+          For website-related questions, contact us first at{' '}
+          <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>.
         </p>
       </LegalSection>
 
       <LegalSection id="changes" title="12. Changes">
         <p>
-          We may revise these Terms. Continued use after the last updated date constitutes acceptance
-          of the revised Terms for website use.
+          We may revise this draft as our website and legal requirements evolve. When final Terms are
+          published, we will show a publication date and explain how continued use applies.
         </p>
       </LegalSection>
 
@@ -157,10 +158,11 @@ export function TermsOfUseContent() {
         </p>
       </LegalSection>
 
-      <LegalSection id="membership-docs" title="14. Related membership documents (outline)">
+      <LegalSection id="membership-docs" title="14. Related membership documents">
         <p>
-          The following gym-membership topics are <strong>not</strong> part of these Website Terms.
-          They are listed as separate documents for owner approval before publication:
+          The following gym-membership topics are <strong>not</strong> part of these Website Terms
+          and are not published as website policies today. Separate member-facing documents require
+          owner approval before publication:
         </p>
         <ul>
           <li>Membership Agreement</li>
@@ -173,14 +175,6 @@ export function TermsOfUseContent() {
           <li>Gym Rules and Code of Conduct</li>
           <li>Health Declaration and Exercise Risk Acknowledgement</li>
         </ul>
-        <p>
-          <Link
-            to="/legal/membership-policy-outline"
-            className="text-[#8B1E3F] underline underline-offset-2"
-          >
-            View proposed structure and owner TODOs (draft, not a contract)
-          </Link>
-        </p>
       </LegalSection>
     </>
   )

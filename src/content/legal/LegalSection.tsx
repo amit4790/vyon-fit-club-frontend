@@ -14,10 +14,3 @@ export const LegalSection: React.FC<LegalSectionProps> = ({ id, title, children 
     </div>
   </section>
 )
-
-export const LegalTodo: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <p className="rounded-lg border border-amber-900/50 bg-amber-950/30 px-4 py-3 text-amber-100/90 text-sm">
-    <strong className="text-amber-200">Owner confirmation needed: </strong>
-    {children}
-  </p>
-)
