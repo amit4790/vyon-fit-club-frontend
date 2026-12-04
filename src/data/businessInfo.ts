@@ -2,7 +2,7 @@
  * Central published business information for Vyon Fit Club (website + JSON-LD).
  *
  * Single source of truth for NAP, hours, maps, and contact links in code.
- * Factual accuracy (especially opening hours) awaits owner confirmation — update here only when confirmed.
+ * Opening hours are owner-confirmed — update here only when the business changes schedule.
  * Landing UI (Hero, Contact, FAQ, location page) must import hours from here — do not hard-code.
  */
 
@@ -34,10 +34,11 @@ export const BUSINESS_POSTAL_CODE = '122009'
 export const BUSINESS_REGION = 'Haryana'
 export const BUSINESS_COUNTRY = 'IN'
 
-/** Published operating hours for UI and JSON-LD (not 24-hour operation; owner confirmation pending). */
+/** Published operating hours for UI and JSON-LD (not 24-hour operation; owner-confirmed). */
 export const BUSINESS_HOURS_WEEKDAY = {
   opens: '06:00',
-  closes: '23:59',
+  /** Midnight end-of-day close (schema.org / JSON-LD time). */
+  closes: '00:00',
 } as const
 
 export const BUSINESS_HOURS_SUNDAY = {
@@ -47,15 +48,15 @@ export const BUSINESS_HOURS_SUNDAY = {
 
 /** Human-readable copy for UI. */
 export const BUSINESS_HOURS_DISPLAY_SHORT =
-  'Mon–Sat: 6:00 AM – 11:59 PM · Sun: 11:00 AM – 11:00 PM'
+  'Mon–Sat: 6:00 AM – 12:00 AM · Sun: 11:00 AM – 11:00 PM'
 
 export const BUSINESS_HOURS_DISPLAY_MULTILINE = [
-  'Monday–Saturday: 6:00 AM – 11:59 PM',
+  'Monday–Saturday: 6:00 AM – 12:00 AM',
   'Sunday: 11:00 AM – 11:00 PM',
 ] as const
 
 export const BUSINESS_HOURS_FAQ_ANSWER =
-  'We are open Monday to Saturday from 6:00 AM to 11:59 PM, and Sunday from 11:00 AM to 11:00 PM. The gym is not open 24 hours a day.'
+  'We are open Monday to Saturday from 6:00 AM to 12:00 AM (midnight), and Sunday from 11:00 AM to 11:00 PM. The gym is not open 24 hours a day.'
 
 /** Owner-supplied Google Maps embed and public listing (no API key). */
 export const GOOGLE_MAPS_EMBED_URL =

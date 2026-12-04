@@ -7,7 +7,7 @@
 import React from 'react'
 import { scrollToSection } from '../../../utils/scrollToSection'
 import { useEnquiryModal } from '../../../contexts/EnquiryModalContext'
-import { Clock } from 'lucide-react'
+import { Star } from 'lucide-react'
 import { isGymStaff } from '../../../auth/authorization'
 import { AuthService } from '../../../services/auth'
 import { BUSINESS_HOURS_DISPLAY_SHORT } from '../../../data/businessInfo'
@@ -78,10 +78,24 @@ export const Hero: React.FC = () => {
         </div>
 
         <div className="flex flex-col items-center gap-2">
-          <p className="flex flex-wrap items-center justify-center gap-2 text-xs md:text-sm text-gray-300 font-light text-center max-w-xl">
-            <Clock size={14} className="text-gray-400 flex-shrink-0" aria-hidden />
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-xs md:text-sm text-gray-300 font-light text-center max-w-3xl px-2">
+            <div className="flex items-center gap-2">
+              <div className="flex gap-0.5" aria-hidden>
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={14} className="fill-yellow-400 text-yellow-400" />
+                ))}
+              </div>
+              <span className="text-gray-200 font-light">4.9 Rating</span>
+            </div>
+            <span className="hidden sm:inline text-gray-500" aria-hidden>
+              |
+            </span>
+            <span>500+ Active Members</span>
+            <span className="hidden sm:inline text-gray-500" aria-hidden>
+              |
+            </span>
             <span className="text-gray-200">{BUSINESS_HOURS_DISPLAY_SHORT}</span>
-          </p>
+          </div>
         </div>
       </div>
     </section>
