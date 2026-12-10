@@ -5,7 +5,6 @@ import {
   CalendarCheck2,
   ChevronDown,
   CreditCard,
-  FileBarChart2,
   Inbox,
   LogOut,
   Megaphone,
@@ -50,7 +49,6 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Membership Plans', path: '/admin/membership-plans', icon: <WalletCards size={18} /> },
   { label: 'Payments', path: '/admin/payments', icon: <CreditCard size={18} /> },
   { label: 'Attendance', path: '/admin/attendance', icon: <CalendarCheck2 size={18} /> },
-  { label: 'Reports', path: '/admin/reports', icon: <FileBarChart2 size={18} /> },
   { label: 'Broadcast', path: BROADCAST_APP_URL, icon: <Megaphone size={18} />, external: true },
 ]
 
