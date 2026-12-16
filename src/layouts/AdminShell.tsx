@@ -16,7 +16,10 @@ import {
   WalletCards,
   X,
 } from 'lucide-react'
+import { issueBroadcastSsoHandoff } from '../api/broadcast-sso-api'
+import { ApiErrorHandler } from '../api/errors'
 import { USER_ROLES } from '../auth/roles'
+import { ToastContainer, useToast } from '../components/Toast'
 import { AuthService } from '../services/auth'
 import { adminService } from '../services/adminService'
 import { toTitleCase } from '../utils/format'
@@ -35,11 +38,9 @@ interface NavItem {
   path: string
   icon: ReactNode
   comingSoon?: boolean
-  /** Off-app product entry (future: gate with org entitlements instead of always-on). */
-  external?: boolean
+  /** Opens Broadcast via backend SSO handoff (SUPER_ADMIN only). */
+  broadcastSso?: boolean
 }
-
-const BROADCAST_APP_URL = 'https://broadcast.asyncbiz.com'
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', path: '/admin/dashboard', icon: <BarChart3 size={18} /> },
@@ -49,7 +50,6 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Membership Plans', path: '/admin/membership-plans', icon: <WalletCards size={18} /> },
   { label: 'Payments', path: '/admin/payments', icon: <CreditCard size={18} /> },
   { label: 'Attendance', path: '/admin/attendance', icon: <CalendarCheck2 size={18} /> },
-  { label: 'Broadcast', path: BROADCAST_APP_URL, icon: <Megaphone size={18} />, external: true },
 ]
 
 export default function AdminShell({ title, subtitle, userName, onLogout, children }: AdminShellProps) {
@@ -59,12 +59,15 @@ export default function AdminShell({ title, subtitle, userName, onLogout, childr
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
   const profileMenuRef = useRef<HTMLDivElement | null>(null)
   const isSuperAdmin = AuthService.getUserRole() === USER_ROLES.SUPER_ADMIN
+  const { toasts, removeToast, error: errorToast } = useToast()
 
   const [newEnquiryCount, setNewEnquiryCount] = useState(0)
+  const [broadcastSsoOpening, setBroadcastSsoOpening] = useState(false)
 
   const navItems: NavItem[] = isSuperAdmin
     ? [
         ...NAV_ITEMS,
+        { label: 'Broadcast', path: '__broadcast_sso__', icon: <Megaphone size={18} />, broadcastSso: true },
         { label: 'Admins', path: '/admin/admins', icon: <User size={18} /> },
         { label: 'Settings', path: '/admin/settings', icon: <Settings size={18} /> },
       ]
@@ -142,22 +145,68 @@ export default function AdminShell({ title, subtitle, userName, onLogout, childr
     return () => document.removeEventListener('mousedown', handleDocumentClick)
   }, [])
 
-  const renderNavLink = (item: NavItem) => {
-    const active = isActive(item.path)
+  const openBroadcastSso = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+    if (broadcastSsoOpening) {
+      return
+    }
 
-    if (item.external) {
+    const popup = window.open('about:blank', '_blank')
+    if (!popup) {
+      errorToast('Could not open Broadcast', 'Allow pop-ups for this site and try again.')
+      return
+    }
+    try {
+      popup.opener = null
+    } catch {
+      /* Cross-origin child windows may reject opener assignment; navigation still proceeds. */
+    }
+
+    setBroadcastSsoOpening(true)
+    try {
+      const response = await issueBroadcastSsoHandoff()
+      const callbackBase = response.callback_url?.trim()
+      const code = response.code?.trim()
+      if (!callbackBase || !code) {
+        popup.close()
+        errorToast('Could not open Broadcast', 'Try again later or sign in to Broadcast directly.')
+        return
+      }
+      popup.location.href = `${callbackBase}#code=${encodeURIComponent(code)}`
+      setIsNavOpen(false)
+    } catch (err) {
+      popup.close()
+      const apiError = ApiErrorHandler.parse(err)
+      const title = 'Could not open Broadcast'
+      if (apiError.status === 403) {
+        errorToast(title, 'Your account cannot launch Broadcast from Vyon.')
+      } else if (apiError.status === 503) {
+        errorToast(title, 'Broadcast sign-in is not configured yet. Contact support.')
+      } else if (apiError.status === 502) {
+        errorToast(title, apiError.message || 'Try again later.')
+      } else {
+        errorToast(title, 'Try again later or use Broadcast sign-in directly.')
+      }
+    } finally {
+      setBroadcastSsoOpening(false)
+    }
+  }
+
+  const renderNavLink = (item: NavItem) => {
+    const active = item.path !== '__broadcast_sso__' && isActive(item.path)
+
+    if (item.broadcastSso) {
       return (
-        <a
-          key={item.path}
-          href={item.path}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setIsNavOpen(false)}
-          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all min-h-[44px] text-text-secondary hover:bg-bg-secondary hover:text-text-primary"
+        <button
+          key={item.label}
+          type="button"
+          onClick={openBroadcastSso}
+          disabled={broadcastSsoOpening}
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all min-h-[44px] text-text-secondary hover:bg-bg-secondary hover:text-text-primary disabled:opacity-60"
         >
           {item.icon}
-          <span>{item.label}</span>
-        </a>
+          <span>{broadcastSsoOpening ? 'Opening Broadcast…' : item.label}</span>
+        </button>
       )
     }
 
@@ -329,6 +378,7 @@ export default function AdminShell({ title, subtitle, userName, onLogout, childr
 
         <main className="px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex-1 min-w-0">{children}</main>
       </div>
+      <ToastContainer toasts={toasts} onClose={removeToast} />
     </div>
   )
 }
