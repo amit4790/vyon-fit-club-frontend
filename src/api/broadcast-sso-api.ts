@@ -8,7 +8,7 @@ export type BroadcastSsoHandoffResponse = {
   callback_url: string
 }
 
-/** Issue a Broadcast SSO handoff via Vyon backend (SUPER_ADMIN only). */
+/** Issue a Broadcast SSO handoff via Vyon backend (ADMIN / SUPER_ADMIN). */
 export async function issueBroadcastSsoHandoff(): Promise<BroadcastSsoHandoffResponse> {
   return httpClient.post<BroadcastSsoHandoffResponse>(API_ENDPOINTS.ADMIN_BROADCAST_SSO)
 }
