@@ -6,6 +6,7 @@ import {
   ChevronDown,
   CreditCard,
   Inbox,
+  Lock,
   LogOut,
   Megaphone,
   Menu,
@@ -16,8 +17,10 @@ import {
   WalletCards,
   X,
 } from 'lucide-react'
+import { fetchBroadcastAccess } from '../api/broadcast-access-api'
 import { issueBroadcastSsoHandoff } from '../api/broadcast-sso-api'
 import { ApiErrorHandler } from '../api/errors'
+import { canAccessAdmin } from '../auth/authorization'
 import { USER_ROLES } from '../auth/roles'
 import { ToastContainer, useToast } from '../components/Toast'
 import { AuthService } from '../services/auth'
@@ -38,9 +41,20 @@ interface NavItem {
   path: string
   icon: ReactNode
   comingSoon?: boolean
-  /** Opens Broadcast via backend SSO handoff (SUPER_ADMIN only). */
+  /** Opens Broadcast via backend SSO handoff when eligible. */
   broadcastSso?: boolean
 }
+
+const BROADCAST_ORG_LOCKED_TOOLTIP =
+  'Unlock WhatsApp Broadcast to send campaigns, engage your members and automate communication. Contact us to enable this product.'
+
+const BROADCAST_USER_LOCKED_TOOLTIP =
+  'You do not have permission to open Broadcast from Vyon. Ask your organisation admin to enable Broadcast access for your account.'
+
+const BROADCAST_ACCESS_UNAVAILABLE_TOOLTIP =
+  'Broadcast availability could not be verified right now. Try again later or contact support.'
+
+type BroadcastNavMode = 'loading' | 'enabled' | 'org_locked' | 'user_locked' | 'unavailable'
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', path: '/admin/dashboard', icon: <BarChart3 size={18} /> },
@@ -58,20 +72,35 @@ export default function AdminShell({ title, subtitle, userName, onLogout, childr
   const [isNavOpen, setIsNavOpen] = useState(false)
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
   const profileMenuRef = useRef<HTMLDivElement | null>(null)
-  const isSuperAdmin = AuthService.getUserRole() === USER_ROLES.SUPER_ADMIN
+  const userRole = AuthService.getUserRole()
+  const isAdminUser = canAccessAdmin(userRole)
+  const isSuperAdmin = userRole === USER_ROLES.SUPER_ADMIN
   const { toasts, removeToast, error: errorToast } = useToast()
 
   const [newEnquiryCount, setNewEnquiryCount] = useState(0)
   const [broadcastSsoOpening, setBroadcastSsoOpening] = useState(false)
+  const [broadcastNavMode, setBroadcastNavMode] = useState<BroadcastNavMode>(
+    isAdminUser ? 'loading' : 'unavailable',
+  )
 
-  const navItems: NavItem[] = isSuperAdmin
-    ? [
-        ...NAV_ITEMS,
-        { label: 'Broadcast', path: '__broadcast_sso__', icon: <Megaphone size={18} />, broadcastSso: true },
+  const navItems: NavItem[] = (() => {
+    const items = [...NAV_ITEMS]
+    if (isAdminUser) {
+      items.push({
+        label: 'Broadcast',
+        path: '__broadcast_sso__',
+        icon: <Megaphone size={18} />,
+        broadcastSso: true,
+      })
+    }
+    if (isSuperAdmin) {
+      items.push(
         { label: 'Admins', path: '/admin/admins', icon: <User size={18} /> },
         { label: 'Settings', path: '/admin/settings', icon: <Settings size={18} /> },
-      ]
-    : NAV_ITEMS
+      )
+    }
+    return items
+  })()
 
   const isActive = (path: string) => {
     return location.pathname === path || location.pathname.startsWith(`${path}/`)
@@ -93,6 +122,42 @@ export default function AdminShell({ title, subtitle, userName, onLogout, childr
       document.body.style.removeProperty('overflow')
     }
   }, [isNavOpen])
+
+  useEffect(() => {
+    if (!isAdminUser) {
+      return
+    }
+
+    let cancelled = false
+
+    const loadBroadcastAccess = () => {
+      fetchBroadcastAccess()
+        .then((access) => {
+          if (cancelled) {
+            return
+          }
+          if (access.user_can_launch) {
+            setBroadcastNavMode('enabled')
+            return
+          }
+          if (access.organization_entitled) {
+            setBroadcastNavMode('user_locked')
+            return
+          }
+          setBroadcastNavMode('org_locked')
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setBroadcastNavMode('unavailable')
+          }
+        })
+    }
+
+    loadBroadcastAccess()
+    return () => {
+      cancelled = true
+    }
+  }, [isAdminUser, location.pathname])
 
   useEffect(() => {
     let cancelled = false
@@ -196,6 +261,49 @@ export default function AdminShell({ title, subtitle, userName, onLogout, childr
     const active = item.path !== '__broadcast_sso__' && isActive(item.path)
 
     if (item.broadcastSso) {
+      const tooltipId = 'nav-broadcast-access-tooltip'
+      const isLaunchEnabled = broadcastNavMode === 'enabled'
+      const isLoading = broadcastNavMode === 'loading'
+      const tooltipText =
+        broadcastNavMode === 'org_locked'
+          ? BROADCAST_ORG_LOCKED_TOOLTIP
+          : broadcastNavMode === 'user_locked'
+            ? BROADCAST_USER_LOCKED_TOOLTIP
+            : broadcastNavMode === 'unavailable'
+              ? BROADCAST_ACCESS_UNAVAILABLE_TOOLTIP
+              : ''
+
+      if (!isLaunchEnabled) {
+        return (
+          <div key={item.label} className="group relative w-full">
+            <div
+              tabIndex={isLoading ? -1 : 0}
+              role="button"
+              aria-disabled="true"
+              aria-describedby={!isLoading && tooltipText ? tooltipId : undefined}
+              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium min-h-[44px] border border-transparent ${
+                isLoading
+                  ? 'text-text-secondary/50 animate-pulse cursor-wait'
+                  : 'text-text-secondary/60 cursor-not-allowed opacity-70'
+              }`}
+            >
+              {item.icon}
+              <span className="flex-1 text-left">{item.label}</span>
+              {!isLoading ? <Lock size={16} className="shrink-0 opacity-80" aria-hidden /> : null}
+            </div>
+            {!isLoading && tooltipText ? (
+              <span
+                id={tooltipId}
+                role="tooltip"
+                className="pointer-events-none absolute left-0 right-0 top-full z-50 mt-1 rounded-lg border border-border-light bg-bg-card px-3 py-2 text-xs leading-snug text-text-primary shadow-lg opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 sm:left-full sm:right-auto sm:top-0 sm:mt-0 sm:ml-2 sm:max-w-[16rem]"
+              >
+                {tooltipText}
+              </span>
+            ) : null}
+          </div>
+        )
+      }
+
       return (
         <button
           key={item.label}
