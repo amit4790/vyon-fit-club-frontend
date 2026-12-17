@@ -18,6 +18,9 @@ export const API_ENDPOINTS = {
   LOGIN: '/auth/login',
 
   // Dashboard
+  /** SUPER_ADMIN Broadcast SSO handoff (via Vyon backend → GMS). */
+  ADMIN_BROADCAST_SSO: '/admin/broadcast/sso',
+
   ADMIN_DASHBOARD: '/dashboard/admin',
   TRAINER_DASHBOARD: '/dashboard/trainer',
   MEMBER_DASHBOARD: '/dashboard/member',
