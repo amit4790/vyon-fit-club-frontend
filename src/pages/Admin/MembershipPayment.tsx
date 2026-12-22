@@ -129,7 +129,7 @@ export default function MembershipPayment() {
           setPreviousAmountPaid(0)
           const defaultPlanPrice = Number(subscription.total_amount || subscription.base_price || 0)
           setOriginalMembershipPrice(defaultPlanPrice > 0 ? String(defaultPlanPrice) : '')
-          setFinalAmountPayable(String(subscription.total_amount || ''))
+          setFinalAmountPayable('')
           setAmountPaidToday('')
           return
         }
@@ -146,27 +146,43 @@ export default function MembershipPayment() {
         const originalFromInvoice = latestLinkedInvoice.original_price != null
           ? Number(latestLinkedInvoice.original_price)
           : defaultPlanPrice
-        const finalFromInvoice = Number(latestLinkedInvoice.final_amount_received ?? subscription.total_amount ?? 0)
+        const negotiatedFinal = latestLinkedInvoice.final_amount_received != null
+          ? Number(latestLinkedInvoice.final_amount_received)
+          : null
         const paidSoFarFromInvoice = latestLinkedInvoice.total_paid != null
           ? Number(latestLinkedInvoice.total_paid)
           : latestLinkedInvoice.amount_paid_today != null
             ? Number(latestLinkedInvoice.amount_paid_today)
             : 0
+        const finalForBalance = negotiatedFinal != null && negotiatedFinal > 0
+          ? negotiatedFinal
+          : 0
         const outstandingFromInvoice = latestLinkedInvoice.outstanding_balance != null
           ? Number(latestLinkedInvoice.outstanding_balance)
-          : Math.max(finalFromInvoice - paidSoFarFromInvoice, 0)
-        const safePreviousPaid = Math.max(Math.min(paidSoFarFromInvoice, finalFromInvoice), 0)
+          : finalForBalance > 0
+            ? Math.max(finalForBalance - paidSoFarFromInvoice, 0)
+            : 0
+        const safePreviousPaid = negotiatedFinal != null && negotiatedFinal > 0
+          ? Math.max(Math.min(paidSoFarFromInvoice, negotiatedFinal), 0)
+          : paidSoFarFromInvoice
 
         setPreviousAmountPaid(safePreviousPaid)
         setOriginalMembershipPrice(originalFromInvoice > 0 ? String(originalFromInvoice) : (defaultPlanPrice > 0 ? String(defaultPlanPrice) : ''))
-        setFinalAmountPayable(String(finalFromInvoice > 0 ? finalFromInvoice : subscription.total_amount || ''))
-        setAmountPaidToday(outstandingFromInvoice > 0 ? toAmountInput(outstandingFromInvoice) : '')
+        setFinalAmountPayable(
+          negotiatedFinal != null && negotiatedFinal > 0 ? String(negotiatedFinal) : '',
+        )
+        const shouldPrefillCollection = negotiatedFinal != null
+          && negotiatedFinal > 0
+          && paidSoFarFromInvoice > 0
+          && outstandingFromInvoice > 0
+        setAmountPaidToday(shouldPrefillCollection ? toAmountInput(outstandingFromInvoice) : '')
       } catch {
         setExistingInvoice(null)
         setPreviousAmountPaid(0)
         const defaultPlanPrice = Number(subscription.total_amount || subscription.base_price || 0)
         setOriginalMembershipPrice(defaultPlanPrice > 0 ? String(defaultPlanPrice) : '')
-        setFinalAmountPayable(String(subscription.total_amount || ''))
+        setFinalAmountPayable('')
+        setAmountPaidToday('')
       }
     }
 
@@ -231,6 +247,15 @@ export default function MembershipPayment() {
 
     if (calculations.safePaidToday > calculations.outstandingBeforePayment) {
       setFormError('Amount Paid Today cannot exceed pending balance.')
+      return
+    }
+
+    if (
+      calculations.paidSoFar === 0
+      && calculations.outstandingBalance === 0
+      && calculations.safePaidToday !== calculations.safeFinal
+    ) {
+      setFormError('For a full payment with no prior collections, Amount Paid Today must equal Final Amount Payable.')
       return
     }
 
@@ -340,14 +365,20 @@ export default function MembershipPayment() {
                 onChange={(event) => setOriginalMembershipPrice(event.target.value)}
               />
 
-              <Input
-                label="Final Amount Payable"
-                type="number"
-                min="0"
-                step="0.01"
-                value={finalAmountPayable}
-                onChange={(event) => setFinalAmountPayable(event.target.value)}
-              />
+              <div>
+                <Input
+                  label="Final Amount Payable (agreed with member)"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={finalAmountPayable}
+                  onChange={(event) => setFinalAmountPayable(event.target.value)}
+                  placeholder="Enter negotiated amount"
+                />
+                <p className="mt-1 text-xs text-text-secondary">
+                  Catalogue list price is shown above as Original Membership Price. Confirm the agreed amount here before collecting payment.
+                </p>
+              </div>
 
               <Input
                 label="Discount"
@@ -389,8 +420,19 @@ export default function MembershipPayment() {
                 </div>
               )}
 
-              {calculations.outstandingBeforePayment > 0 && (
-                <div className="md:col-span-2 flex justify-end">
+              <div className="md:col-span-2 flex flex-wrap justify-end gap-2">
+                {calculations.safeFinal > 0 && calculations.paidSoFar === 0 && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    type="button"
+                    onClick={() => setAmountPaidToday(toAmountInput(calculations.safeFinal))}
+                    disabled={isSaving}
+                  >
+                    Collect Full Agreed Amount
+                  </Button>
+                )}
+                {calculations.outstandingBeforePayment > 0 && calculations.paidSoFar > 0 && (
                   <Button
                     size="sm"
                     variant="secondary"
@@ -400,8 +442,8 @@ export default function MembershipPayment() {
                   >
                     Settle Full Pending
                   </Button>
-                </div>
-              )}
+                )}
+              </div>
 
               <Input
                 label="Counsellor (Optional)"
