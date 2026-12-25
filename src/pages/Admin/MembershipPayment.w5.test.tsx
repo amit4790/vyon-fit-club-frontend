@@ -83,13 +83,17 @@ function renderPayment(subscription: SubscriptionRecord = baseSubscription) {
 }
 
 function inputForLabel(label: string): HTMLInputElement {
-  const labelNode = screen.getByText(label, { exact: false })
-  const root = labelNode.closest('div')
-  const input = root?.querySelector('input')
-  if (!input) {
+  const matchingNodes = screen.getAllByText(label, { exact: true })
+
+  const matchingInput = matchingNodes
+    .map((node) => node.closest('div')?.querySelector('input'))
+    .find((input): input is HTMLInputElement => input instanceof HTMLInputElement)
+
+  if (!matchingInput) {
     throw new Error(`Missing input for label: ${label}`)
   }
-  return input
+
+  return matchingInput
 }
 
 async function fillStandardFullPayment(user: ReturnType<typeof userEvent.setup>) {
