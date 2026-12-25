@@ -554,6 +554,7 @@ export interface CapturePaymentPayload {
   payment_date: string
   counsellor?: string | null
   notes?: string | null
+  send_invoice_on_whatsapp: boolean
 }
 
 export interface CapturePaymentApiResponse {

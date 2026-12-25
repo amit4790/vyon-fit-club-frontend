@@ -8,6 +8,7 @@ import { Input, Select } from '../../components/Input'
 import MembershipInvoiceCard from '../../components/MembershipInvoiceCard'
 import { ToastContainer, useToast } from '../../components/Toast'
 import AdminShell from '../../layouts/AdminShell'
+import { useInvoiceWhatsappBroadcastEntitlement } from '../../hooks/useInvoiceWhatsappBroadcastEntitlement'
 import { adminService } from '../../services/adminService'
 import { InvoiceRecord, PaymentMode, SubscriptionRecord } from '../../types'
 import { formatCurrency, formatMembershipPlanName } from '../../utils/format'
@@ -73,6 +74,10 @@ export default function MembershipPayment() {
   const [counsellor, setCounsellor] = useState('')
   const [notes, setNotes] = useState('')
   const [formError, setFormError] = useState<string | null>(null)
+  const [sendInvoiceOnWhatsapp, setSendInvoiceOnWhatsapp] = useState(false)
+
+  const { checkboxEnabled: whatsappOptInEnabled, helperText: whatsappOptInHelperText, gateState: whatsappGateState } =
+    useInvoiceWhatsappBroadcastEntitlement()
 
   const { toasts, removeToast, success, error: errorToast } = useToast()
 
@@ -123,7 +128,15 @@ export default function MembershipPayment() {
           memberId: subscription.member_id,
         })
 
-        const linkedInvoices = response.data.filter((invoice) => invoice.subscription_id === subscription.id)
+        const routeSubscriptionId = Number(params.subscriptionId)
+        const activeSubscriptionId =
+          Number.isFinite(Number(subscription.id)) && Number(subscription.id) > 0
+            ? Number(subscription.id)
+            : routeSubscriptionId
+
+        const linkedInvoices = response.data.filter(
+          (invoice) => Number(invoice.subscription_id) === activeSubscriptionId,
+        )
         if (linkedInvoices.length === 0) {
           setExistingInvoice(null)
           setPreviousAmountPaid(0)
@@ -263,6 +276,8 @@ export default function MembershipPayment() {
       setIsSaving(true)
       setFormError(null)
 
+      const requestWhatsappDelivery = whatsappOptInEnabled && sendInvoiceOnWhatsapp
+
       const response = await adminService.captureSubscriptionPayment(subscription.id, {
         original_price: calculations.safeOriginal,
         final_amount_received: calculations.safeFinal,
@@ -272,10 +287,15 @@ export default function MembershipPayment() {
         payment_date: paymentDate,
         counsellor: counsellor.trim() || null,
         notes: notes.trim() || null,
+        send_invoice_on_whatsapp: requestWhatsappDelivery,
       })
 
       setSavedInvoice(response.data)
-      success('Payment saved', `Invoice ${response.data.invoice_number || `#${response.data.id}`} generated.`)
+      if (requestWhatsappDelivery) {
+        success('Payment saved', 'Invoice WhatsApp delivery request queued.')
+      } else {
+        success('Payment saved', `Invoice ${response.data.invoice_number || `#${response.data.id}`} generated.`)
+      }
       setExistingInvoice(response.data)
       const nextOriginal = Number(response.data.original_price ?? calculations.safeOriginal)
       const nextFinal = Number(response.data.final_amount_received ?? calculations.safeFinal)
@@ -470,6 +490,23 @@ export default function MembershipPayment() {
                 value={paymentDate}
                 onChange={(event) => setPaymentDate(event.target.value)}
               />
+
+              <div className="md:col-span-2 rounded border border-border-light bg-bg-secondary/20 px-3 py-3">
+                <label className="flex items-start gap-3 cursor-pointer min-h-[44px]">
+                  <input
+                    type="checkbox"
+                    className="mt-1 h-5 w-5 rounded border-border-light"
+                    aria-label="Send invoice on WhatsApp"
+                    checked={sendInvoiceOnWhatsapp}
+                    disabled={!whatsappOptInEnabled || isSaving || whatsappGateState === 'loading'}
+                    onChange={(event) => setSendInvoiceOnWhatsapp(event.target.checked)}
+                  />
+                  <span className="text-sm text-text-primary">Send invoice on WhatsApp</span>
+                </label>
+                {whatsappOptInHelperText && (
+                  <p className="mt-2 text-xs text-text-secondary">{whatsappOptInHelperText}</p>
+                )}
+              </div>
 
               <div className="md:col-span-2">
                 <label className="label text-text-secondary">Notes (Optional)</label>

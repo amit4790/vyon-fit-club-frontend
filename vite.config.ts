@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig, type IndexHtmlTransformResult, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -82,6 +83,11 @@ function heroLcpPreload(): Plugin {
 
 export default defineConfig({
   plugins: [react(), heroLcpPreload()],
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    include: ['src/**/*.w5.test.{ts,tsx}'],
+  },
   server: {
     port: 5173,
     proxy: {
