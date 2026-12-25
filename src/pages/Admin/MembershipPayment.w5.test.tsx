@@ -5,7 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fetchBroadcastAccess } from '../../api/broadcast-access-api'
 import { adminService } from '../../services/adminService'
-import type { SubscriptionRecord } from '../../types'
+import type { InvoiceListApiResponse, InvoiceRecord, SubscriptionRecord } from '../../types'
 import MembershipPayment from './MembershipPayment'
 
 const successToast = vi.fn()
@@ -106,10 +106,50 @@ function whatsappCheckbox() {
   return screen.getByRole('checkbox', { name: /send invoice on whatsapp/i })
 }
 
+function emptyInvoiceListResponse(): InvoiceListApiResponse {
+  return {
+    message: 'ok',
+    data: [],
+    pagination: { page: 1, page_size: 100, total_items: 0, total_pages: 0 },
+  }
+}
+
+function linkedPriorInvoice(overrides: Partial<InvoiceRecord> = {}): InvoiceRecord {
+  return {
+    id: 5,
+    invoice_number: 'INV-5',
+    member_id: 42,
+    member_name: 'Test Member',
+    member_email: null,
+    member_phone: null,
+    subscription_id: 1,
+    plan_label: 'Gold Monthly',
+    amount: 1000,
+    original_price: 1000,
+    final_amount_received: 1000,
+    discount_amount: null,
+    discount_percentage: null,
+    gst_amount: null,
+    amount_paid_today: null,
+    outstanding_balance: 600,
+    total_paid: 400,
+    payment_mode: 'cash',
+    transaction_reference: null,
+    payment_date: '2026-01-01',
+    counsellor: null,
+    notes: null,
+    invoice_download_url: null,
+    status: 'partial',
+    issued_at: '2026-01-01T00:00:00Z',
+    paid_at: null,
+    ...overrides,
+  }
+}
+
 describe('MembershipPayment W5 invoice WhatsApp opt-in', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(adminService.getInvoices).mockResolvedValue({ data: [], total: 0, page: 1, pageSize: 100 })
+    vi.mocked(adminService.getInvoices).mockResolvedValue(emptyInvoiceListResponse())
     vi.mocked(adminService.captureSubscriptionPayment).mockResolvedValue({
       message: 'ok',
       data: {
@@ -171,6 +211,19 @@ describe('MembershipPayment W5 invoice WhatsApp opt-in', () => {
 
   it('keeps the checkbox disabled when access API rejects', async () => {
     vi.mocked(fetchBroadcastAccess).mockRejectedValue(new Error('network'))
+    renderPayment()
+    await waitFor(() => {
+      expect(whatsappCheckbox()).toBeDisabled()
+    })
+    expect(screen.getByText(/Broadcast availability could not be verified/i)).toBeInTheDocument()
+  })
+
+  it('keeps the checkbox disabled when access API returns success false', async () => {
+    vi.mocked(fetchBroadcastAccess).mockResolvedValue({
+      success: false,
+      organization_entitled: true,
+      user_can_launch: true,
+    })
     renderPayment()
     await waitFor(() => {
       expect(whatsappCheckbox()).toBeDisabled()
@@ -279,23 +332,10 @@ describe('MembershipPayment W5 invoice WhatsApp opt-in', () => {
       user_can_launch: false,
     })
     vi.mocked(adminService.getInvoices).mockResolvedValue({
-      data: [
-        {
-          id: 5,
-          subscription_id: 1,
-          member_id: 42,
-          original_price: 1000,
-          final_amount_received: 1000,
-          total_paid: 400,
-          outstanding_balance: 600,
-          issued_at: '2026-01-01T00:00:00Z',
-          payment_date: '2026-01-01',
-        },
-      ],
-      total: 1,
-      page: 1,
-      pageSize: 100,
-    } as never)
+      message: 'ok',
+      data: [linkedPriorInvoice()],
+      pagination: { page: 1, page_size: 100, total_items: 1, total_pages: 1 },
+    })
     renderPayment()
     await waitFor(() => {
       expect(screen.getByText(/Pending Before This Payment/i)).toBeInTheDocument()
