@@ -128,7 +128,15 @@ export default function MembershipPayment() {
           memberId: subscription.member_id,
         })
 
-        const linkedInvoices = response.data.filter((invoice) => invoice.subscription_id === subscription.id)
+        const routeSubscriptionId = Number(params.subscriptionId)
+        const activeSubscriptionId =
+          Number.isFinite(Number(subscription.id)) && Number(subscription.id) > 0
+            ? Number(subscription.id)
+            : routeSubscriptionId
+
+        const linkedInvoices = response.data.filter(
+          (invoice) => Number(invoice.subscription_id) === activeSubscriptionId,
+        )
         if (linkedInvoices.length === 0) {
           setExistingInvoice(null)
           setPreviousAmountPaid(0)
