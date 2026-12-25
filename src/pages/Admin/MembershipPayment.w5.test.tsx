@@ -83,17 +83,19 @@ function renderPayment(subscription: SubscriptionRecord = baseSubscription) {
 }
 
 function inputForLabel(label: string): HTMLInputElement {
-  const matchingNodes = screen.getAllByText(label, { exact: true })
+  const labelNodes = screen.getAllByText(label, {
+    exact: true,
+    selector: 'label',
+  })
 
-  const matchingInput = matchingNodes
-    .map((node) => node.closest('div')?.querySelector('input'))
-    .find((input): input is HTMLInputElement => input instanceof HTMLInputElement)
-
-  if (!matchingInput) {
-    throw new Error(`Missing input for label: ${label}`)
+  for (const labelNode of labelNodes) {
+    const input = labelNode.parentElement?.querySelector('input')
+    if (input instanceof HTMLInputElement) {
+      return input
+    }
   }
 
-  return matchingInput
+  throw new Error(`Missing input for label: ${label}`)
 }
 
 async function fillStandardFullPayment(user: ReturnType<typeof userEvent.setup>) {
@@ -342,9 +344,17 @@ describe('MembershipPayment W5 invoice WhatsApp opt-in', () => {
     })
     renderPayment()
     await waitFor(() => {
-      expect(screen.getByText(/Pending Before This Payment/i)).toBeInTheDocument()
+      expect(adminService.getInvoices).toHaveBeenCalledWith({
+        page: 1,
+        pageSize: 100,
+        memberId: baseSubscription.member_id,
+      })
     })
-    expect(inputForLabel('Amount Paid Today').value).toBe('600')
+    await waitFor(() => {
+      expect(screen.getByText(/Pending Before This Payment/i)).toBeInTheDocument()
+      expect(inputForLabel('Final Amount Payable (agreed with member)').value).toBe('1000')
+      expect(inputForLabel('Amount Paid Today').value).toBe('600')
+    })
     const user = userEvent.setup()
     await user.clear(inputForLabel('Amount Paid Today'))
     await user.type(inputForLabel('Amount Paid Today'), '300')
