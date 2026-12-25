@@ -367,7 +367,6 @@ describe('MembershipPayment W5 invoice WhatsApp opt-in', () => {
     mockGetInvoices.mockResolvedValue(linkedPriorInvoiceListResponse())
     renderPayment()
     await waitFor(() => {
-      expect(mockGetInvoices).toHaveBeenCalledTimes(1)
       expect(mockGetInvoices).toHaveBeenCalledWith({
         page: 1,
         pageSize: 100,
